@@ -47,7 +47,7 @@ export default function Header() {
           href="/"
           className="pointer-events-auto invisible text-sm font-extrabold tracking-tight md:text-base"
         >
-          Fitmom Club®
+          Fitmom Club
         </a>
         <nav className="pointer-events-auto ml-auto flex gap-4 text-[11px] font-extrabold uppercase tracking-tight md:ml-0 md:w-[40%] md:max-w-[640px] md:justify-between md:text-base">
           {NAV.map((n) => (

@@ -69,7 +69,7 @@ export default function Hero() {
           data-intro
           className="invisible max-w-[22rem] text-[1.05rem] font-normal leading-[1.45] tracking-tight md:max-w-[26rem] md:text-[1.2rem] md:leading-[1.2]"
         >
-          <strong className="font-extrabold">Fitmom Club®</strong> — a fitness community for mothers
+          <strong className="font-extrabold">Fitmom Club</strong> — a fitness community for mothers
           built on strength, movement, and routines that fit real life. Based online, training
           globally, we help busy moms feel strong, energized, and supported at every stage of
           motherhood.

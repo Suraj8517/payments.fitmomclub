@@ -6,13 +6,13 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const WORDS = [
-  "Fitmom Club®", "brings", "strength", "and", "community", "together,",
+  "Fitmom Club", "brings", "strength", "and", "community", "together,",
   "turning", "effort", "into", "energy", "and", "motivation", "into", "confidence.",
 ];
 
 
 const START = [
-  [4, 125],  // Fitmom Club®  (below, left)
+  [4, 125],  // Fitmom Club (below, left)
   [40, 114], // brings
   [62, 132], // strength
   [80, 120], // and

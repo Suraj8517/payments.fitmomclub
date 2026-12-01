@@ -16,6 +16,6 @@ export const defaultPlans = [
     features: [CALLS, "Customised diet plan with periodic revisions", "23+ live group workout sessions", "Diet review calls, twice monthly", "Daily meal plate review and progress follow-up on WhatsApp", "Access to recipe vault"] },
   { icon: "Stethoscope", name: "With Health Conditions", img: elite, group: "Weight management", tag: "Elite", bg: "#d9c7b0", for: "Managing a medical condition", stat: ["41+", "live group workout sessions"],
     features: [CALLS, FIT, "Customised diet & workout plan with periodic revisions", "41+ live group workout sessions", "Diet & fitness review calls, twice monthly", "Daily meal plate review and progress follow-up on WhatsApp", "Access to recipe vault"] },
-  { icon: "Dumbbell", name: "Fitness-Based Body Toning Program", img: tone, group: "Body toning", tag: "Tone", bg: "#14110d", dark: true, for: "Building strength & shape", stat: ["1:1", "video consultations with your coach"],
+  { icon: "Dumbbell", name: "Fitness-Based Body Toning Program", img: tone, group: "Body toning", tag: "Tone Up ", bg: "#14110d", dark: true, for: "Building strength & shape", stat: ["1:1", "video consultations with your coach"],
     features: ["Smart nutrition guidance", "Exclusive 1:1 video consultations", "Expert-guided fitness training", "Progress monitoring"] },
 ];

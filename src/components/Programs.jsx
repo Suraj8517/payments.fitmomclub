@@ -41,14 +41,14 @@ function PlanCard({ plan, index, k, flat, onChoose, count }) {
       <div style={flat ? undefined : { zoom: k, "--k": k }}>
         <article
           aria-label={plan.name}
-          className={`group flex flex-col gap-5 md:flex-row md:items-center md:gap-11 ${
+          className={`group flex flex-col gap-3 md:flex-row md:items-center md:gap-11 ${
             flat ? "mx-auto w-full max-w-[600px] md:w-[min(91vw,950px)] md:max-w-none" : "w-[calc((100vw-32px)/var(--k))] md:w-[min(91vw,950px)]"
           }`}
         >
           {/* poster: a coloured "photo" like the hero stack, tilted, straightens on hover */}
           <div
             style={{ background: plan.bg, "--r": index % 2 ? "2.2deg" : "-2.2deg" }}
-            className={`relative isolate flex aspect-[16/10] w-full overflow-hidden text-white flex-none rotate-[var(--r)] flex-col justify-between p-4 transition-transform duration-500 ease-out group-hover:rotate-0 group-focus-within:rotate-0 motion-reduce:transition-none md:aspect-[3/4] md:w-[390px] md:p-7`}
+            className={`relative isolate flex aspect-[2/1] w-full overflow-hidden text-white flex-none rotate-[var(--r)] flex-col justify-between p-3 transition-transform duration-500 ease-out group-hover:rotate-0 group-focus-within:rotate-0 motion-reduce:transition-none aspect-1/2 md:aspect-[3/4] md:w-[390px] md:p-7`}
           >
             {plan.img && (
               <img
@@ -56,7 +56,7 @@ function PlanCard({ plan, index, k, flat, onChoose, count }) {
                 alt=""
                 loading="lazy"
                 draggable={false}
-                className="absolute inset-0 -z-10 h-full w-full object-cover"
+                className="absolute inset-0 -z-10 h-full w-full object-cover md:object-center object-top"
               />
             )}
             {/* soft shade so the white text stays readable on any photo */}
@@ -66,16 +66,16 @@ function PlanCard({ plan, index, k, flat, onChoose, count }) {
               <span>{String(index + 1).padStart(2, "0")}/{String(count).padStart(2, "0")}</span>
             </div>
             <div>
-              <p className="text-[5.6rem] font-black leading-[0.8] tracking-[-0.07em] md:text-[9.5rem]">{plan.stat[0]}</p>
-              <p className="mt-2 max-w-[15rem] text-[15px] font-semibold leading-snug">{plan.stat[1]}</p>
+              <p className="text-[3.8rem] font-black leading-[0.8] tracking-[-0.07em] md:text-[9.5rem]">{plan.stat[0]}</p>
+              <p className="mt-1 max-w-[15rem] text-[13px] font-semibold leading-snug md:mt-2 md:text-[15px]">{plan.stat[1]}</p>
             </div>
           </div>
 
           {/* details */}
           <div className="min-w-0 flex-1">
             <p className="text-[15px] font-semibold text-neutral-500">{plan.group}</p>
-            <h3 className="mt-1 text-[clamp(2.1rem,8.5vw,3rem)] font-black leading-[0.9] tracking-[-0.05em] md:text-[clamp(2.6rem,4vw,4rem)]">{plan.name}</h3>
-            <p className="mt-2 text-[1.05rem] font-medium">For {plan.for.toLowerCase()}</p>
+            <h3 className="mt-1 text-[clamp(1.7rem,7vw,2.2rem)] font-black leading-[0.9] tracking-[-0.05em] md:text-[clamp(2.6rem,4vw,4rem)]">{plan.name}</h3>
+            <p className="mt-1.5 text-[0.95rem] font-medium md:mt-2 md:text-[1.05rem]">For {plan.for.toLowerCase()}</p>
 
             <div className="mt-4 flex gap-5" role="group" aria-label={`${plan.name} plan length`}>
               {["6", "9", "12"].map((m) => (
@@ -83,16 +83,16 @@ function PlanCard({ plan, index, k, flat, onChoose, count }) {
                   key={m}
                   aria-pressed={months === m}
                   onClick={() => setMonths(m)}
-                  className={`border-b-2 pb-1 text-[16px] font-extrabold tracking-tight transition-opacity ${FOCUS} ${months === m ? "border-black" : "border-transparent opacity-40 hover:opacity-70"}`}
+                  className={`border-b-2 pb-0.5 text-[14px] md:pb-1 md:text-[16px] font-extrabold tracking-tight transition-opacity ${FOCUS} ${months === m ? "border-black" : "border-transparent opacity-40 hover:opacity-70"}`}
                 >
                   {m} months
                 </button>
               ))}
             </div>
 
-            <ul className={"mt-4 text-[1rem] font-medium leading-snug " + (open ? "px-scroll max-h-[260px] overflow-y-auto overscroll-contain pr-2" : "")}>
+            <ul className={"mt-3 text-[0.9rem] font-medium leading-snug md:mt-4 md:text-[1rem] " + (open ? "px-scroll max-h-[200px] overflow-y-auto overscroll-contain pr-2 md:max-h-[260px]" : "")}>
               {shown.map((f) => (
-                <li key={f} className="border-t border-black/15 py-[11px]">{f}</li>
+                <li key={f} className="border-t border-black/15 py-2 md:py-[11px]">{f}</li>
               ))}
             </ul>
 
@@ -104,7 +104,7 @@ function PlanCard({ plan, index, k, flat, onChoose, count }) {
 
             <button
               onClick={() => onChoose(plan.name, months)}
-              className={`mt-[22px] flex h-[60px] w-full items-center justify-between bg-black px-5 text-[17px] font-extrabold uppercase tracking-tight text-white transition-opacity hover:opacity-80 md:w-fit md:min-w-[290px] md:gap-10 ${FOCUS}`}
+              className={`mt-4 flex h-12 w-full items-center justify-between bg-black px-4 text-[15px] md:mt-[22px] md:h-[60px] md:px-5 md:text-[17px] font-extrabold uppercase tracking-tight text-white transition-opacity hover:opacity-80 md:w-fit md:min-w-[290px] md:gap-10 ${FOCUS}`}
             >
               Choose {plan.tag}
               <span className="block h-[22px] w-[22px]"><Icon name="Arrow" /></span>
@@ -150,7 +150,7 @@ export default function Plans({
       flat
         ? 1
         : isMobile
-        ? Math.max(0.55, Math.min(1.1, (innerHeight - 140) / 750))
+        ? Math.max(0.5, Math.min(0.9, (innerHeight - 150) / 820))
         : Math.max(0.7, Math.min(1.35, (innerHeight - 110) / 700))
     );
     f(); window.addEventListener("resize", f);
@@ -242,10 +242,10 @@ export default function Plans({
             <div data-slide className={"flex flex-none items-center " + (flat ? "min-h-[420px] w-full snap-center snap-always md:w-max" : "w-screen px-4 md:w-max md:px-0")}>
               <div className="relative w-max max-w-full py-2" style={flat ? undefined : { zoom: k, "--k": k }}>
                 <p className="mb-5 inline-block -rotate-3 bg-black px-4 py-2 text-[clamp(14px,1.2vw,20px)] font-extrabold uppercase tracking-tight text-white">{sticker}</p>
-                <h2 className={`${HEAD} m-0 whitespace-nowrap text-[clamp(2.8rem,14vw,4.4rem)] md:text-[clamp(2.5rem,7.5vw,6.8rem)]`}>
+                <h2 className={`${HEAD} m-0 whitespace-nowrap text-[clamp(2.2rem,11vw,3.4rem)] md:text-[clamp(2.5rem,7.5vw,6.8rem)]`}>
                   {headline.map((l) => <span key={l} className="block">{l}</span>)}
                 </h2>
-                <p className="mt-6 max-w-[calc((100vw-32px)/var(--k,1))] text-[clamp(16px,4.4vw,19px)] font-medium leading-snug md:max-w-[580px] md:text-[clamp(18px,1.55vw,24px)]">{lede}</p>
+                <p className="mt-6 max-w-[calc((100vw-32px)/var(--k,1))] text-[clamp(14px,3.8vw,17px)] font-medium leading-snug md:max-w-[580px] md:text-[clamp(18px,1.55vw,24px)]">{lede}</p>
                 <span className="mt-6 inline-flex items-center gap-3 text-[16px] font-extrabold uppercase" aria-hidden="true">
                   {isMobile || reduced ? "Swipe or scroll" : "Keep scrolling"}
                   <Icon name="Arrow" className="h-7 w-7 animate-[px-nudge_1.6s_ease-in-out_infinite] motion-reduce:animate-none" />
@@ -257,8 +257,8 @@ export default function Plans({
 
             {/* outro */}
             <div data-slide className={"flex-none " + (flat ? "flex min-h-[320px] w-full snap-center snap-always flex-col justify-center md:w-[min(84vw,480px)]" : "w-screen px-4 md:w-[min(84vw,480px)] md:px-0 md:pr-[4vw]")}>
-              <h3 className={`${HEAD} m-0 text-[clamp(2.8rem,13vw,4rem)] md:text-[clamp(3.2rem,6vw,6.2rem)]`}>Not sure which one?</h3>
-              <p className="mb-6 mt-5 text-[17px] font-medium leading-snug md:text-[20px]">
+              <h3 className={`${HEAD} m-0 text-[clamp(2.2rem,10vw,3.2rem)] md:text-[clamp(3.2rem,6vw,6.2rem)]`}>Not sure which one?</h3>
+              <p className="mb-6 mt-5 text-[15px] font-medium leading-snug md:text-[20px]">
                 Tell us about your goals and health history and we’ll point you to the right plan.
               </p>
               <a href={help.href} className={`inline-flex h-14 items-center gap-2.5 self-start bg-black px-6 text-[18px] font-extrabold uppercase tracking-tight text-white transition-opacity hover:opacity-80 ${FOCUS}`}>

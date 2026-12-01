@@ -101,7 +101,7 @@ export default function Hero() {
       {/* Bottom: meta + wordmark */}
       <div className="relative z-0">
         <div className="mb-4 flex items-end justify-between font-extrabold md:mb-[1.5vw]">
-          <span className="text-2xl tracking-tight md:text-[2.6rem]">© 2018-26</span>
+          <span className="text-2xl tracking-tight md:text-[2.6rem]">© 2020-26</span>
         </div>
 
         {/* Two lines on mobile, one line from md up */}

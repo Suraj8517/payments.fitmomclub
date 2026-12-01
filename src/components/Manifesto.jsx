@@ -98,7 +98,7 @@ export default function Manifesto() {
               >
                 {i === 0 ? (
                   <>
-                    Fitmom Club<span className="relative -top-[0.3em] text-[0.55em]">®</span>
+                    Fitmom Club
                   </>
                 ) : (
                   w
@@ -111,7 +111,7 @@ export default function Manifesto() {
             ref={para}
             className="mt-[8vh] max-w-[34rem] px-5 text-sm font-medium leading-[1.4] md:ml-[19vw] md:max-w-[30vw] md:px-0 md:text-[1.5vw]"
           >
-            At Fitmom Club®, we keep training simple, supportive, and flexible. We work closely with
+            At Fitmom Club, we keep training simple, supportive, and flexible. We work closely with
             every mom, shaping each program around real schedules, real energy levels, and real
             goals. Nothing is rushed, and nothing essential is left behind. The result is a stronger
             body, a clearer mind, and a community that cheers you on.

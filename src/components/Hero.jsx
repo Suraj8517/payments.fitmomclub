@@ -9,8 +9,8 @@ const CARDS = [
   { src: prenatal, bg: "#14110d", rot: -21, spread: -6 },
   { src: postnatal, bg: "#7a6a55", rot: -5, spread: 4 },
   { src: pro, bg: "#f2d64b", rot: -13, spread: -5 },
-  { src: tone, bg: "#fde98a", rot: -9, spread: -4 },
-  { src: elite, bg: "#ff8a00", rot: 5, spread: 4 },
+  { src: elite, bg: "#fde98a", rot: -9, spread: -4 },
+  { src: tone, bg: "#ff8a00", rot: 5, spread: 4 },
 ];
 
 export default function Hero() {

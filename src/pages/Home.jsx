@@ -1,4 +1,5 @@
 import CursorDot from "../components/CursorDot";
+import Footer from "../components/Footer";
 import Header from "../components/Header";
 import Hero from "../components/Hero";
 import Manifesto from "../components/Manifesto";
@@ -14,6 +15,7 @@ export default function Home() {
       <Manifesto />
       <Programs/>
       <Testimonials/>
+      <Footer/>
     </>
   );
 }

@@ -210,7 +210,7 @@ export default function Testimonials({
     imgTl.current = gsap.fromTo(
       next,
       { clipPath: SHUT },
-      { clipPath: OPEN, duration: 0.8, ease: "power2.inOut" }
+      { clipPath: OPEN, duration: .8, ease: "power2.inOut" }
     );
   }, [reduced]);
 

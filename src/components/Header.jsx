@@ -5,6 +5,8 @@ import { useLocation, useNavigate } from "react-router-dom";
 
 gsap.registerPlugin(ScrollTrigger);
 
+// each label scrolls to the section whose id is the lowercase label
+// -> <section id="programs"> and <section id="testimonials">
 const NAV = ["Programs", "Testimonials"];
 const LOCATION = "Berlin, DE";
 const TIMEZONE = "Europe/Berlin";
@@ -33,7 +35,9 @@ const scrollToId = (id) =>
 
 /** Fixed navbar + clock. The small logo fades in once the hero is scrolled past. */
 export default function Header() {
+  const bar = useRef(null);
   const logo = useRef(null);
+  const hidden = useRef(false);
   const time = useClock();
   const { pathname, hash } = useLocation();
   const navigate = useNavigate();
@@ -44,6 +48,26 @@ export default function Header() {
       start: "top -40%",
       onToggle: (self) =>
         gsap.to(logo.current, { autoAlpha: self.isActive ? 1 : 0, duration: 0.4, overwrite: "auto" }),
+    });
+    return () => st.kill();
+  }, []);
+
+  // hide the header while scrolling down, show it again on any scroll up
+  useEffect(() => {
+    const setHidden = (hide) => {
+      if (hidden.current === hide) return;
+      hidden.current = hide;
+      gsap.to(bar.current, {
+        yPercent: hide ? -150 : 0,
+        duration: smooth() === "auto" ? 0 : 0.4,
+        ease: "power3.out",
+        overwrite: "auto",
+      });
+    };
+    const st = ScrollTrigger.create({
+      start: 0,
+      end: "max",
+      onUpdate: (self) => setHidden(self.direction === 1 && self.scroll() > 80),
     });
     return () => st.kill();
   }, []);
@@ -68,7 +92,15 @@ export default function Header() {
   };
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex items-start justify-between px-5 pt-5 font-sans md:px-[50px] md:pt-[40px]">
+    <header
+      ref={bar}
+      onFocus={() => {
+        // keyboard users tabbing into the nav should always see it
+        hidden.current = false;
+        gsap.to(bar.current, { yPercent: 0, duration: 0.2, overwrite: "auto" });
+      }}
+      className="pointer-events-none fixed inset-x-0 top-0 z-50 flex items-start justify-between px-5 pt-5 font-sans md:px-[50px] md:pt-[40px]"
+    >
       <a
         ref={logo}
         href="/"

@@ -10,7 +10,7 @@ const EMAIL = "care@fitmomclub.co";
 const SOCIAL = [
   { label: "Instagram", href: "https://www.instagram.com/fitmomclub.co/" },
   { label: "YouTube", href: "https://www.youtube.com/channel/UCD1g7ji_oZieKaeU3vMvoQw" },
-  { label: "YouTube", href: "https://www.youtube.com/channel/UCD1g7ji_oZieKaeU3vMvoQw" }
+  { label: "Facebook", href: "https://www.facebook.com/Fitmomclub.co" }
 ];
 // same links as the header; each scrolls to <section id="programs"> etc.
 const NAV = ["Programs", "Testimonials"];

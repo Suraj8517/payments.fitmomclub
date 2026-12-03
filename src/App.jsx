@@ -1,19 +1,19 @@
-import CursorDot from "./components/CursorDot";
-import Header from "./components/Header";
-import Hero from "./components/Hero";
-import Manifesto from "./components/Manifesto";
-import Programs from "./components/Programs";
-import Testimonials from "./components/Testimonials";
+import { useEffect } from "react";
+import { Routes, Route, useLocation } from "react-router-dom";
+import Home from "./pages/Home";
+import ThankYou from "./pages/Thankyou";
+
+
 
 export default function App() {
   return (
     <>
-      <CursorDot />
-      <Header />
-      <Hero />
-      <Manifesto />
-      <Programs/>
-      <Testimonials/>
+    
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/thank-you" element={<ThankYou />} />
+        <Route path="*" element={<Home />} />
+      </Routes>
     </>
   );
 }

@@ -6,11 +6,11 @@ import { useLocation, useNavigate } from "react-router-dom";
 gsap.registerPlugin(ScrollTrigger);
 
 // ---- edit these ----
-const EMAIL = "hello@fitmomclub.com";
+const EMAIL = "care@fitmomclub.co";
 const SOCIAL = [
-  { label: "Instagram", href: "#" },
-  { label: "YouTube", href: "#" },
-  { label: "WhatsApp", href: "#" },
+  { label: "Instagram", href: "https://www.instagram.com/fitmomclub.co/" },
+  { label: "YouTube", href: "https://www.youtube.com/channel/UCD1g7ji_oZieKaeU3vMvoQw" },
+  { label: "YouTube", href: "https://www.youtube.com/channel/UCD1g7ji_oZieKaeU3vMvoQw" }
 ];
 // same links as the header; each scrolls to <section id="programs"> etc.
 const NAV = ["Programs", "Testimonials"];

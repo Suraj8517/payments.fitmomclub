@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useLocation, useNavigate } from "react-router-dom";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const NAV = ["Classes", "Community", "Journal", "Join"];
+const NAV = ["Programs", "Testimonials"];
 const LOCATION = "Berlin, DE";
 const TIMEZONE = "Europe/Berlin";
 
@@ -24,10 +25,18 @@ function useClock() {
   return time;
 }
 
+const smooth = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+
+const scrollToId = (id) =>
+  document.getElementById(id)?.scrollIntoView({ behavior: smooth(), block: "start" });
+
 /** Fixed navbar + clock. The small logo fades in once the hero is scrolled past. */
 export default function Header() {
   const logo = useRef(null);
   const time = useClock();
+  const { pathname, hash } = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const st = ScrollTrigger.create({
@@ -39,26 +48,45 @@ export default function Header() {
     return () => st.kill();
   }, []);
 
+  // arriving on "/" with a #section (from another page, or a shared link) -> scroll to it
+  useEffect(() => {
+    if (pathname !== "/" || !hash) return;
+    const t = setTimeout(() => scrollToId(hash.slice(1)), 100);
+    return () => clearTimeout(t);
+  }, [pathname, hash]);
+
+  const goTo = (e, id) => {
+    e.preventDefault();
+    if (pathname === "/") scrollToId(id);
+    else navigate(`/#${id}`); // e.g. from /thank-you or the 404 page
+  };
+
+  const goTop = (e) => {
+    e.preventDefault();
+    if (pathname === "/") window.scrollTo({ top: 0, behavior: smooth() });
+    else navigate("/");
+  };
+
   return (
-    <>
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex items-start justify-between px-5 pt-5 font-sans md:px-[50px] md:pt-[40px]">
-        <a
-          ref={logo}
-          href="/"
-          className="pointer-events-auto invisible text-sm font-extrabold tracking-tight md:text-base"
-        >
-          Fitmom Club
-        </a>
-        <nav className="pointer-events-auto ml-auto flex gap-4 text-[11px] font-extrabold uppercase tracking-tight md:ml-0 md:w-[40%] md:max-w-[640px] md:justify-between md:text-base">
-          {NAV.map((n) => (
-            <a key={n} href={`/${n.toLowerCase()}`} className="hover:opacity-60">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex items-start justify-between px-5 pt-5 font-sans md:px-[50px] md:pt-[40px]">
+      <a
+        ref={logo}
+        href="/"
+        onClick={goTop}
+        className="pointer-events-auto invisible text-sm font-extrabold tracking-tight md:text-base"
+      >
+        Fitmom Club
+      </a>
+      <nav className="pointer-events-auto ml-auto flex gap-6 text-[11px] font-extrabold uppercase tracking-tight md:ml-0 md:w-[40%] md:max-w-[640px] md:justify-end md:text-base">
+        {NAV.map((n) => {
+          const id = n.toLowerCase();
+          return (
+            <a key={n} href={`/#${id}`} onClick={(e) => goTo(e, id)} className="hover:opacity-60">
               {n}
             </a>
-          ))}
-        </nav>
-      </header>
-
- 
-    </>
+          );
+        })}
+      </nav>
+    </header>
   );
 }

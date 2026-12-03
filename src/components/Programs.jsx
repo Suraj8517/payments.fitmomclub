@@ -221,7 +221,7 @@ export default function Plans({
 
   return (
     <section
-      id="plans"
+      id="programs"
       ref={sec}
       aria-label="Plans"
       className={`relative bg-white font-sans text-black ${flat ? "py-14" : "h-svh overflow-hidden"}`}

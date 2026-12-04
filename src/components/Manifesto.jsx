@@ -2,7 +2,6 @@ import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-
 gsap.registerPlugin(ScrollTrigger);
 
 const WORDS = [
@@ -10,13 +9,12 @@ const WORDS = [
   "turning", "effort", "into", "energy", "and", "motivation", "into", "confidence.",
 ];
 
-
 const START = [
   [4, 125],  // Fitmom Club (below, left)
   [40, 114], // brings
   [62, 132], // strength
   [80, 120], // and
-  [92, 78],  // community    
+  [92, 78],  // community
   [1, 142],  // together,
   [72, 35],  // turning
   [60, 44],  // effort
@@ -35,10 +33,11 @@ export default function Manifesto() {
   const para = useRef(null);
 
   useLayoutEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const mm = gsap.matchMedia();
 
-    const ctx = gsap.context(() => {
-      const words = gsap.utils.toArray("[data-w]");
+    // ---------- desktop / tablet: scattered words fly together (pinned) ----------
+    mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
+      const words = gsap.utils.toArray("[data-w]", section.current);
 
       const scatter = () => {
         const w = stage.current.clientWidth;
@@ -60,16 +59,13 @@ export default function Manifesto() {
           scrollTrigger: {
             trigger: section.current,
             start: "top top",
-            end: "+=250%", // scroll distance the section stays locked in place
-            pin: true, // lock the section on screen until the timeline finishes
+            end: "+=250%",
+            pin: true,
             scrub: 1,
             invalidateOnRefresh: true,
           },
         })
-        // scroll DOWN: scattered words fly in from all around and join into the sentence
-        // scroll UP: the same tween plays backwards and the sentence breaks apart again
         .to(words, { x: 0, y: 0, ease: "power1.inOut", duration: 1, stagger: 0.02 }, 0)
-        // hold the finished sentence, then lift it while the paragraph slides up
         .to(group.current, { y: "-30vh", ease: "power2.inOut", duration: 0.6 }, 1.7)
         .fromTo(
           para.current,
@@ -79,37 +75,48 @@ export default function Manifesto() {
         );
 
       return () => ScrollTrigger.removeEventListener("refreshInit", scatter);
-    }, section);
-    return () => ctx.revert();
+    });
+
+    // ---------- mobile: no pin, no scatter, just a simple fade in ----------
+    mm.add("(max-width: 767px) and (prefers-reduced-motion: no-preference)", () => {
+      gsap.from("[data-fade]", {
+        autoAlpha: 0,
+        y: 24,
+        duration: 0.8,
+        ease: "power2.out",
+        stagger: 0.2,
+        scrollTrigger: { trigger: section.current, start: "top 80%", once: true },
+      });
+    });
+
+    return () => mm.revert();
   }, []);
 
   return (
-    <section ref={section} className="relative h-svh overflow-hidden bg-white font-sans text-black">
-      <div ref={stage} className="relative h-svh overflow-hidden">
-        <div ref={group} className="pt-[34vh] md:pt-[36vh]">
-          <p className="w-full px-5 text-[9.4vw] font-bold leading-[1.12] tracking-[-0.04em] md:px-[50px] md:text-[4.8vw] md:leading-[1.2]">
+    <section ref={section} className="relative overflow-hidden bg-white pt-14 font-sans text-black md:h-svh md:py-0">
+      <div ref={stage} className="relative overflow-hidden md:h-svh">
+        <div ref={group} className="md:pt-[36vh]">
+          <p
+            data-fade
+            className="m-0 w-full px-5 text-[8.6vw] font-bold leading-[1.12] tracking-[-0.04em] md:px-[50px] md:text-[4.8vw] md:leading-[1.2]"
+          >
             {WORDS.map((w, i) => (
               <span
                 key={i}
                 data-w
                 className={`inline-block will-change-transform ${
-                  i === 0 ? "ml-[12vw] whitespace-nowrap md:ml-[18vw]" : ""
+                  i === 0 ? " whitespace-nowrap md:ml-[18vw]" : ""
                 } ${i === WORDS.length - 1 ? "" : "mr-[0.26em]"}`}
               >
-                {i === 0 ? (
-                  <>
-                    Fitmom Club
-                  </>
-                ) : (
-                  w
-                )}
+                {w}
               </span>
             ))}
           </p>
 
           <p
+            data-fade
             ref={para}
-            className="mt-[8vh] max-w-[34rem] px-5 text-sm font-medium leading-[1.4] md:ml-[19vw] md:max-w-[30vw] md:px-0 md:text-[1.5vw]"
+            className="mt-6 max-w-[34rem] px-5 text-sm font-medium leading-[1.4] md:ml-[19vw] md:mt-[8vh] md:max-w-[30vw] md:px-0 md:text-[1.5vw]"
           >
             At Fitmom Club, we keep training simple, supportive, and flexible. We work closely with
             every mom, shaping each program around real schedules, real energy levels, and real

@@ -4,6 +4,7 @@ import Header from "../components/Header";
 import Hero from "../components/Hero";
 import Manifesto from "../components/Manifesto";
 import Programs from "../components/Programs";
+import Stats from "../components/Stats";
 import Testimonials from "../components/Testimonials";
 
 export default function Home() {
@@ -12,6 +13,7 @@ export default function Home() {
      <CursorDot/>
       <Header />
       <Hero />
+      <Stats/>
       <Manifesto />
       <Programs/>
       <Testimonials/>

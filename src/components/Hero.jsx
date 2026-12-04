@@ -63,18 +63,22 @@ export default function Hero() {
       ref={root}
       className="relative flex min-h-svh flex-col justify-between overflow-hidden bg-white px-5 pb-0 pt-5 font-sans text-black md:px-[50px] md:pt-[40px]"
     >
-      {/* Top: description + nav */}
+      {/* Top: description + button */}
       <header className="relative z-20 pt-11 md:pt-0">
         <p
           data-intro
           className="invisible max-w-[22rem] text-[1.05rem] font-normal leading-[1.45] tracking-tight md:max-w-[26rem] md:text-[1.2rem] md:leading-[1.2]"
         >
-          <strong className="font-extrabold">Fitmom Club</strong> — a fitness community for mothers
-          built on strength, movement, and routines that fit real life. Based online, training
-          globally, we help busy moms feel strong, energized, and supported at every stage of
-          motherhood.
+          <strong className="font-extrabold">Your Health. Your Goals. Your Journey.</strong><br/>Expert-led nutrition and fitness programs designed for women at every stage of life.
         </p>
 
+        <a
+          data-intro
+          href="#programs"
+          className="invisible mt-5 inline-flex items-center justify-center rounded-full bg-black px-6 py-3 text-[0.95rem] font-semibold tracking-tight text-white transition-colors hover:bg-[#222] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-black md:mt-6 md:px-7 md:py-3.5 md:text-base"
+        >
+          Explore programs
+        </a>
       </header>
 
       {/* Image stack */}
@@ -98,10 +102,12 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Bottom: meta + wordmark */}
+      {/* Bottom: tagline + wordmark */}
       <div className="relative z-0">
         <div className="mb-4 flex items-end justify-between font-extrabold md:mb-[1.5vw]">
-          <span className="text-2xl tracking-tight md:text-[2.6rem]">© 2020-26</span>
+          <span className="text-lg tracking-tight md:text-[1rem]">
+            Personalised Diet Plans • Guided Workouts • Expert Support
+          </span>
         </div>
 
         {/* Two lines on mobile, one line from md up */}
@@ -109,7 +115,6 @@ export default function Hero() {
           <span>Fitmom</span>
           <span className="flex items-start">
             Club
-            
           </span>
         </h1>
       </div>

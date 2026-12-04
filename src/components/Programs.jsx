@@ -61,14 +61,7 @@ function PlanCard({ plan, index, k, flat, onChoose, count }) {
               </picture>
             )}
             <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/70 via-black/5 to-black/35" />
-            <div className="flex justify-between text-[15px] font-extrabold tracking-tight md:text-[15px]">
-              <span>{plan.tag}</span>
-              <span className="tabular-nums">{String(index + 1).padStart(2, "0")}/{String(count).padStart(2, "0")}</span>
-            </div>
-            <div>
-              <p className="text-[3.4rem] font-black leading-[0.82] tracking-[-0.06em] md:text-[9.5rem] md:leading-[0.8] md:tracking-[-0.07em]">{plan.stat[0]}</p>
-              <p className="mt-2 max-w-[16rem] text-[14px] font-semibold leading-snug md:text-[15px]">{plan.stat[1]}</p>
-            </div>
+           
           </div>
 
           {/* details */}
@@ -106,7 +99,7 @@ function PlanCard({ plan, index, k, flat, onChoose, count }) {
               onClick={() => onChoose(plan.name, months)}
               className={`mt-3 flex h-[52px] w-full items-center justify-between bg-black px-4 text-[16px] font-extrabold uppercase tracking-tight text-white transition-opacity hover:opacity-80 active:opacity-80 md:mt-[22px] md:h-[60px] md:w-fit md:min-w-[290px] md:gap-10 md:px-5 md:text-[17px] ${FOCUS}`}
             >
-              Choose {plan.tag}
+              Choose Program
               <span className="block h-[22px] w-[22px]"><Icon name="Arrow" /></span>
             </button>
           </div>

@@ -3,27 +3,31 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
-
 const WORDS = [
-  "Fitmom Club", "brings", "strength", "and", "community", "together,",
-  "turning", "effort", "into", "energy", "and", "motivation", "into", "confidence.",
+  "At", "FitMom", "Club,", "we", "believe", "every",
+  "woman", "deserves", "a", "health", "and", "fitness",
+  "journey", "that", "fits", "her", "life."
 ];
 
+// Starting position [x%, y%] of each word. Needs one entry per word in WORDS.
 const START = [
-  [4, 125],  // Fitmom Club (below, left)
-  [40, 114], // brings
-  [62, 132], // strength
-  [80, 120], // and
-  [92, 78],  // community
-  [1, 142],  // together,
-  [72, 35],  // turning
-  [60, 44],  // effort
-  [45, 136], // into
-  [58, 22],  // energy
+  [4, 125],  // At
+  [40, 114], // FitMom
+  [62, 132], // Club,
+  [80, 120], // we
+  [92, 78],  // believe
+  [1, 142],  // every
+  [72, 35],  // woman
+  [60, 44],  // deserves
+  [45, 136], // a
+  [58, 22],  // health
   [15, 128], // and
-  [25, 146], // motivation
-  [70, 140], // into
-  [54, 71],  // confidence.
+  [25, 146], // fitness
+  [70, 140], // journey
+  [54, 71],  // that
+  [30, 60],  // fits
+  [85, 100], // her
+  [10, 50],  // life.
 ];
 
 export default function Manifesto() {
@@ -43,7 +47,8 @@ export default function Manifesto() {
         const w = stage.current.clientWidth;
         const h = stage.current.clientHeight;
         words.forEach((el, i) => {
-          const [sx, sy] = START[i];
+          // fall back to cycling through START so a missing entry never crashes
+          const [sx, sy] = START[i] || START[i % START.length];
           gsap.set(el, {
             x: (sx / 100) * w - el.offsetLeft,
             y: (sy / 100) * h - el.offsetHeight / 2 - el.offsetTop,
@@ -59,19 +64,19 @@ export default function Manifesto() {
           scrollTrigger: {
             trigger: section.current,
             start: "top top",
-            end: "+=250%",
+            end: "+=150%", // scroll length while pinned (was 250%)
             pin: true,
             scrub: 1,
             invalidateOnRefresh: true,
           },
         })
         .to(words, { x: 0, y: 0, ease: "power1.inOut", duration: 1, stagger: 0.02 }, 0)
-        .to(group.current, { y: "-30vh", ease: "power2.inOut", duration: 0.6 }, 1.7)
+        .to(group.current, { y: "-30vh", ease: "power2.inOut", duration: 0.6 }, 1.3)
         .fromTo(
           para.current,
           { autoAlpha: 0, y: "18vh" },
           { autoAlpha: 1, y: 0, ease: "power2.out", duration: 0.6 },
-          1.8
+          1.4
         );
 
       return () => ScrollTrigger.removeEventListener("refreshInit", scatter);
@@ -105,7 +110,7 @@ export default function Manifesto() {
                 key={i}
                 data-w
                 className={`inline-block will-change-transform ${
-                  i === 0 ? " whitespace-nowrap md:ml-[18vw]" : ""
+                  i === 0 ? " whitespace-nowrap" : ""
                 } ${i === WORDS.length - 1 ? "" : "mr-[0.26em]"}`}
               >
                 {w}
@@ -118,10 +123,9 @@ export default function Manifesto() {
             ref={para}
             className="mt-6 max-w-[34rem] px-5 text-sm font-medium leading-[1.4] md:ml-[19vw] md:mt-[8vh] md:max-w-[30vw] md:px-0 md:text-[1.5vw]"
           >
-            At Fitmom Club, we keep training simple, supportive, and flexible. We work closely with
-            every mom, shaping each program around real schedules, real energy levels, and real
-            goals. Nothing is rushed, and nothing essential is left behind. The result is a stronger
-            body, a clearer mind, and a community that cheers you on.
+            From pregnancy and postpartum recovery to weight management, hormonal wellness and building strength, our experts create personalised nutrition and fitness programs around your body, lifestyle and goals.
+
+No one-size-fits-all plans. Just the right guidance, consistent support and sustainable progress.
           </p>
         </div>
       </div>

@@ -63,7 +63,7 @@ const Chevron = ({ dir }) => (
 function Quote({ text }) {
   const words = `“${text}”`.split(" ");
   return (
-    <blockquote className="m-0 mb-[0.8em] text-[clamp(1.4rem,5.6vw,2.5rem)] font-normal leading-[1.2] tracking-[-0.025em] [text-indent:1.5em] lg:mb-[0.93em] lg:text-[clamp(1.5rem,2.6vw,4rem)] lg:[text-indent:2em]">
+    <blockquote className="m-0 mb-[0.8em] text-[clamp(1.4rem,5.6vw,2.5rem)] font-normal leading-[1.2] tracking-[-0.025em] [text-indent:1.5em] lg:mb-[0.93em] lg:text-[clamp(1.5rem,2.6vw,4rem)] lg:[text-indent:2em] ">
       {words.map((w, i) => (
         <span key={i}>
           <span data-w className="-mb-[0.1em] inline-block overflow-hidden pb-[0.1em] align-top [text-indent:0]">
@@ -242,7 +242,7 @@ export default function Testimonials({
       <div className="px-5 pt-5 md:px-8 md:pt-8 lg:w-[50%] lg:flex-none lg:py-0 lg:pl-[6vw] lg:pr-[3vw]">
         <div
           ref={gallery}
-          className="relative aspect-[4/3] w-full overflow-hidden bg-white grayscale contrast-110 md:aspect-[16/10] lg:aspect-[4/3]"
+          className="relative aspect-[4/3] w-full overflow-hidden bg-white md:aspect-[16/10] lg:aspect-[4/3]"
           aria-label="Photo gallery"
         >
           {images.map((im, i) => (
@@ -252,7 +252,7 @@ export default function Testimonials({
               className="absolute inset-0"
               style={{ clipPath: i === 0 ? OPEN : SHUT, zIndex: i === 0 ? 1 : 0 }}
             >
-              <img src={im.src} alt={im.alt || ""} draggable={false} className="block h-full w-full object-contain" />
+              <img src={im.src} alt={im.alt || ""} draggable={false} className="block h-full w-full object-cover object-top" />
             </div>
           ))}
 
@@ -269,9 +269,9 @@ export default function Testimonials({
       </div>
 
       {/* ---------- testimonial text ---------- */}
-      <div className="relative grid flex-1 min-w-0">
+      <div className="relative grid flex-1 min-w-0 ">
         {/* prev / next */}
-        <div className="absolute right-5 top-4 z-10 flex gap-2.5 md:right-8 md:top-6 md:gap-3 lg:right-[2.5vw] lg:top-[2.97vw] lg:gap-[0.73vw]" role="group" aria-label="Browse testimonials">
+        <div className="absolute right-5 top-4 z-10 flex  gap-2.5 md:right-8 md:top-6 md:gap-3 pb-12 lg:right-[2.5vw] lg:top-[2.97vw] lg:gap-[0.73vw]" role="group" aria-label="Browse testimonials">
           <button onClick={() => goTo((active - 1 + n) % n)} aria-label="Previous testimonial" className={btn}><Chevron dir="prev" /></button>
           <button onClick={() => goTo((active + 1) % n)} aria-label="Next testimonial" className={btn}><Chevron dir="next" /></button>
         </div>

@@ -75,7 +75,7 @@ export default function Hero() {
         <a
           data-intro
           href="#programs"
-          className="invisible mt-5 inline-flex items-center justify-center rounded-full bg-black px-6 py-3 text-[0.95rem] font-semibold tracking-tight text-white transition-colors hover:bg-[#222] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-black md:mt-6 md:px-7 md:py-3.5 md:text-base"
+          className="invisible mt-5 inline-flex items-center justify-center rounded-full bg-black px-6 py-3 text-[0.85rem] font-semibold tracking-tight text-white transition-colors hover:bg-[#222] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-black md:mt-6 md:px-7 md:py-3.5 md:text-base"
         >
           Explore programs
         </a>

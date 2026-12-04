@@ -265,7 +265,7 @@ export default function Plans({
             <div data-slide className={"flex flex-none items-center " + (flat ? "min-h-[420px] w-full snap-center snap-always md:w-max" : "w-screen px-5 md:w-max md:px-0")}>
               <div className="relative w-max max-w-full py-2" style={flat ? undefined : { zoom: k, "--k": k }}>
                 <p className="mb-5 inline-block -rotate-3 bg-black px-4 py-2 text-[clamp(14px,3.8vw,16px)] font-extrabold uppercase leading-tight tracking-tight text-white md:text-[clamp(14px,1.2vw,20px)]">{sticker}</p>
-                <h2 className={`${HEAD} m-0 whitespace-nowrap text-[clamp(2.4rem,12vw,3.6rem)] md:text-[clamp(2.5rem,7.5vw,6.8rem)] md:leading-[0.88] md:tracking-[-0.055em]`}>
+                <h2 className={`${HEAD} m-0 whitespace-nowrap text-[clamp(4.4rem,16vw,6.6rem)] md:text-[clamp(2.5rem,7.5vw,6.8rem)] md:leading-[0.88] md:tracking-[-0.055em]`}>
                   {headline.map((l) => <span key={l} className="block">{l}</span>)}
                 </h2>
                 <p className="mt-6 max-w-[calc((100vw-40px)/var(--k,1))] text-[clamp(16px,4.2vw,18px)] font-medium leading-[1.45] text-neutral-800 md:max-w-[580px] md:text-[clamp(18px,1.55vw,24px)] md:leading-snug md:text-black">{lede}</p>

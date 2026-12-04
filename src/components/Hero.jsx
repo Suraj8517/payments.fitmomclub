@@ -105,7 +105,7 @@ export default function Hero() {
       {/* Bottom: tagline + wordmark */}
       <div className="relative z-0">
         <div className="mb-4 flex items-end justify-between font-extrabold md:mb-[1.5vw]">
-          <span className="text-lg tracking-tight md:text-[1rem]">
+          <span className="text-[12px] tracking-tight md:text-[1rem]">
             Personalised Diet Plans • Guided Workouts • Expert Support
           </span>
         </div>

@@ -145,9 +145,7 @@ export default function Plans({
     return () => { a(); b(); };
   }, []);
 
-  // scale cards so a whole card fits.
-  // On mobile we use the section's own (svh) height, which does NOT change when the
-  // URL bar hides, and we only recalculate when the WIDTH changes (rotation etc.).
+
   useEffect(() => {
     const calc = () => {
       if (flat) return setK(1);
@@ -163,7 +161,7 @@ export default function Plans({
     calc();
     lastW.current = window.innerWidth;
     const onResize = () => {
-      if (isMobile && window.innerWidth === lastW.current) return; // ignore URL-bar height changes
+      if (isMobile && window.innerWidth === lastW.current) return; 
       lastW.current = window.innerWidth;
       calc();
     };

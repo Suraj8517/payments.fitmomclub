@@ -24,7 +24,7 @@ export default function CursorDot() {
       ref={dot}
       aria-hidden
       // difference blend: black on white, white over the black wordmark/text
-      className="pointer-events-none fixed left-0 top-0 z-[60] h-[14px] w-[14px] rounded-full bg-white mix-blend-difference md:h-[1.3vw] md:w-[1.3vw]"
+      className="pointer-events-none hidden md:fixed left-0 top-0 z-[60] h-[14px] w-[14px] rounded-full bg-white mix-blend-difference md:h-[1.3vw] md:w-[1.3vw]"
     />
   );
 }

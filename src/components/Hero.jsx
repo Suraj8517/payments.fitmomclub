@@ -64,7 +64,7 @@ export default function Hero() {
       className="relative flex min-h-svh flex-col justify-between overflow-hidden bg-white px-5 pb-0 pt-5 font-sans text-black md:px-[50px] md:pt-[40px]"
     >
       {/* Top: description + nav */}
-      <header className="relative z-20 pt-14 md:pt-0">
+      <header className="relative z-20 pt-11 md:pt-0">
         <p
           data-intro
           className="invisible max-w-[22rem] text-[1.05rem] font-normal leading-[1.45] tracking-tight md:max-w-[26rem] md:text-[1.2rem] md:leading-[1.2]"
@@ -78,7 +78,7 @@ export default function Hero() {
       </header>
 
       {/* Image stack */}
-      <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
+      <div className="pt-4 pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
         <div
           className="pointer-events-auto relative aspect-[3/4] w-[50vw] max-w-[380px] md:w-[24vw]"
           onPointerEnter={() => fan(true)}
@@ -105,7 +105,7 @@ export default function Hero() {
         </div>
 
         {/* Two lines on mobile, one line from md up */}
-        <h1 className="mb-[1.2vw] flex select-none flex-col whitespace-nowrap text-[27vw] font-black leading-[0.78] tracking-[-0.055em] md:mb-[.5vw] md:flex-row md:gap-[0.22em] md:text-[14.4vw]">
+        <h1 className="mb-[1.2vw] flex select-none flex-col whitespace-nowrap text-[20vw] font-black leading-[0.78] tracking-[-0.055em] md:mb-[.5vw] md:flex-row md:gap-[0.22em] md:text-[14.4vw]">
           <span>Fitmom</span>
           <span className="flex items-start">
             Club

@@ -2,8 +2,8 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import img1 from "../assets/mockup/img1.webp";
-import img2 from "../assets/mockup/workout.png";
-import img3 from "../assets/mockup/img1.png";
+import img2 from "../assets/mockup/workout.jpg";
+import img3 from "../assets/mockup/group.webp";
 
 gsap.registerPlugin(ScrollTrigger);
 

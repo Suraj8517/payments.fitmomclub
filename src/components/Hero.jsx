@@ -1,50 +1,96 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
-import prenatal from "../assets/prenatal.webp";
-import postnatal from "../assets/postnatal.webp";
-import pro from "../assets/pro.webp";
-import tone from "../assets/tone.webp";
-import elite from "../assets/elite.webp";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import top from "../assets/hero/top.webp";
+import img1 from "../assets/hero/img1.webp";
+import img2 from "../assets/hero/img2.webp";
+import img3 from "../assets/hero/img3.webp";
+
+gsap.registerPlugin(ScrollTrigger);
+
 const CARDS = [
-  { src: prenatal, bg: "#14110d", rot: -21, spread: -6 },
-  { src: postnatal, bg: "#7a6a55", rot: -5, spread: 4 },
-  { src: pro, bg: "#f2d64b", rot: -13, spread: -5 },
-  { src: elite, bg: "#fde98a", rot: -9, spread: -4 },
-  { src: tone, bg: "#ff8a00", rot: 5, spread: 4 },
+  { src: img1, bg: "#14110d", rot: -21, spread: -6 },
+  { src: img2, bg: "#f2d64b", rot: -13, spread: -5 },
+  { src: img3, bg: "#fde98a", rot: -9, spread: -4 },
+  { src: top, bg: "#ff8a00", rot: 5, spread: 4 },
 ];
 
 export default function Hero() {
   const root = useRef(null);
   const cardRefs = useRef([]);
-  const ready = useRef(false);
+  const ready = useRef(false); // true only when cards are resting in place
 
-  // Entrance: only navbar + wordmark visible, then after 2s text + images rise in
   useLayoutEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        delay: reduce ? 0 : .5,
-        onComplete: () => (ready.current = true),
-        defaults: { duration: reduce ? 0.01 : 1.2, ease: "power4.out" },
-      });
+    let introDone = false;
+    let st;
 
-      tl.fromTo(
-        "[data-intro]",
-        { y: 80, autoAlpha: 0 },
-        { y: 0, autoAlpha: 1, stagger: 0.12 }
-      ).fromTo(
+    // Cards rise from the bottom to their final position (used for intro + re-entry)
+    const enterCards = () => {
+      gsap.killTweensOf(cardRefs.current);
+      ready.current = false;
+      return gsap.fromTo(
         cardRefs.current,
-        { y: () => window.innerHeight, rotation: (i) => CARDS[i].rot + 25, autoAlpha: 0 },
+        {
+          y: () => window.innerHeight,
+          rotation: (i) => CARDS[i].rot + 25,
+          autoAlpha: 0,
+        },
         {
           y: 0,
           rotation: (i) => CARDS[i].rot,
           autoAlpha: 1,
           duration: reduce ? 0.01 : 1.4,
           stagger: 0.1,
-        },
-        0
+          ease: "power4.out",
+          overwrite: true,
+          onComplete: () => (ready.current = true),
+        }
       );
+    };
+
+    // Cards move up and out of the screen
+    const exitCards = () => {
+      gsap.killTweensOf(cardRefs.current);
+      ready.current = false;
+      gsap.to(cardRefs.current, {
+        y: () => -window.innerHeight * 1.2,
+        rotation: (i) => CARDS[i].rot - 15,
+        duration: reduce ? 0.01 : 0.9,
+        stagger: 0.06,
+        ease: "power3.in",
+        overwrite: true,
+      });
+    };
+
+    const ctx = gsap.context(() => {
+      // Intro: text rises in, then cards
+      const tl = gsap.timeline({
+        delay: reduce ? 0 : 0.5,
+        defaults: { duration: reduce ? 0.01 : 1.2, ease: "power4.out" },
+        onComplete: () => {
+          introDone = true;
+          // if user already scrolled away while intro played, send cards out
+          if (st && st.scroll() > st.start) exitCards();
+          else ready.current = true;
+        },
+      });
+
+      tl.fromTo(
+        "[data-intro]",
+        { y: 80, autoAlpha: 0 },
+        { y: 0, autoAlpha: 1, stagger: 0.12 }
+      ).add(enterCards, 0);
+
+      // Scroll: leave hero -> cards go out, return to hero -> cards re-enter
+      st = ScrollTrigger.create({
+        trigger: root.current,
+        start: "top -60", // after ~60px of scroll
+        onEnter: () => introDone && exitCards(),
+        onLeaveBack: () => introDone && enterCards(),
+      });
     }, root);
+
     return () => ctx.revert();
   }, []);
 
@@ -67,7 +113,7 @@ export default function Hero() {
       <header className="relative z-20 pt-11 md:pt-0">
         <p
           data-intro
-          className="invisible max-w-[22rem] text-[1.05rem] font-normal leading-[1.45] tracking-tight md:max-w-[26rem] md:text-[1.2rem] md:leading-[1.2]"
+          className="invisible max-w-[22rem] text-[1.05rem] font-normal leading-[1.45] tracking-tight md:max-w-[22rem] md:text-[1.2rem] md:leading-[1.2]"
         >
           <strong className="font-extrabold">Your Health. Your Goals. Your Journey.</strong><br/>Expert-led nutrition and fitness programs designed for women at every stage of life.
         </p>

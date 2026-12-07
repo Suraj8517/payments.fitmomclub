@@ -1,7 +1,7 @@
 const STATS = [
   { number: "2lakh+", label: "Lives transformed" },
   { number: "98%", label: "Success rate" },
-  { number: "70+", label: "Countries served" },
+  { number: "74+", label: "Countries served" },
   { number: "40K+", label: "Members community" },
   { number: "400+", label: "Team members" },
 ];
@@ -42,7 +42,7 @@ export default function Stats() {
   return (
     <section
       aria-label="Fitmom Club in numbers"
-      className="stats-band overflow-hidden bg-[#f2d64b] py-4 font-sans text-black md:py-6"
+      className="stats-band overflow-hidden bg-[#f2d64b] py-4 font-sans text-black md:py-6 md:my-12"
     >
       <style>{css}</style>
       <div className="stats-track flex w-max">

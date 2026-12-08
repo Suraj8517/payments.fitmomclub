@@ -9,7 +9,6 @@ const STATS = [
 const css = `
 @keyframes stats-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .stats-track { animation: stats-scroll 35s linear infinite; }
-.stats-band:hover .stats-track { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
   .stats-track { animation: none; flex-wrap: wrap; justify-content: center; width: 100%; row-gap: 1rem; }
   .stats-dup { display: none; }

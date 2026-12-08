@@ -103,7 +103,7 @@ export default function Manifesto() {
         <div ref={group} className="md:pt-[36vh]">
           <p
             data-fade
-            className="m-0 w-full px-5 text-[8.6vw] font-bold leading-[1.12] tracking-[-0.04em] md:px-[50px] md:text-[4.8vw] md:leading-[1.2]"
+            className="m-0 w-full px-5 text-[8.6vw] font-bold leading-[1.12] tracking-[-0.04em] md:px-[50px] md:text-[5vw] md:leading-[1.2]"
           >
             {WORDS.map((w, i) => (
               <span

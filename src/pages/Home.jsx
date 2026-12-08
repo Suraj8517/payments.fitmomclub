@@ -8,6 +8,7 @@ import Programs from "../components/Programs";
 import Stats from "../components/Stats";
 import Testimonials from "../components/Testimonials";
 import AppSection from "../components/AppSection";
+import TeamSection from "../components/Experts";
 
 export default function Home() {
   return (
@@ -18,6 +19,7 @@ export default function Home() {
       <Manifesto />
       <Features/>
       <Programs/>
+      <TeamSection/>
       <AppSection/>
       <Testimonials/>
       <Footer/>

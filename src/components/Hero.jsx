@@ -158,7 +158,7 @@ export default function Hero() {
 
         {/* Two lines on mobile, one line from md up */}
         <h1 className="mb-[1.2vw] flex select-none flex-col whitespace-nowrap text-[20vw] font-black leading-[0.78] tracking-[-0.055em] md:mb-[.5vw] md:flex-row md:gap-[0.22em] md:text-[14.4vw]">
-          <span>Fitmom</span>
+          <span>FitMom</span>
           <span className="flex items-start">
             Club
           </span>

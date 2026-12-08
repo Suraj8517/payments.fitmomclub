@@ -9,13 +9,14 @@ gsap.registerPlugin(ScrollTrigger);
 
 const CARD = "rounded-2xl bg-white shadow-[0_12px_32px_rgba(0,0,0,0.10)]";
 
+// Photos show only from lg (1024px) up
 function Photo({ src, alt, className, from }) {
   return (
-    <div data-card={from} className={`${CARD} min-w-0 p-1 md:hidden lg:absolute lg:z-20 lg:block ${className}`}>
+    <div data-card={from} className={`${CARD} hidden min-w-0 p-1 lg:absolute lg:z-20 lg:block ${className}`}>
       {src ? (
-        <img src={src} alt={alt} className="h-28 w-full rounded-xl object-cover sm:h-40 lg:h-36 lg:w-52" />
+        <img src={src} alt={alt} className="h-36 w-52 rounded-xl object-cover" />
       ) : (
-        <div className="grid h-28 w-full place-items-center rounded-xl bg-neutral-200 px-2 text-xs text-neutral-500 sm:h-40 lg:h-36 lg:w-52">
+        <div className="grid h-36 w-52 place-items-center rounded-xl bg-neutral-200 px-2 text-xs text-neutral-500">
           {alt}
         </div>
       )}
@@ -25,8 +26,8 @@ function Photo({ src, alt, className, from }) {
 
 export default function FitMomAppSection({
   mockupImage = img1,
-  leftImage=img2,
-  rightImage=img3,
+  leftImage = img2,
+  rightImage = img3,
   onJoin,
 }) {
   const root = useRef(null);
@@ -65,36 +66,33 @@ export default function FitMomAppSection({
         // Gentle idle float on the phone image
         gsap.to(q("[data-float]"), { y: 10, duration: 2.5, ease: "sine.inOut", repeat: -1, yoyo: true });
 
-        // Cards: from the sides on desktop, from below on mobile
-        q("[data-card]").forEach((card, i) => {
-          const side = card.dataset.card === "left" ? -1 : 1;
-          gsap.from(card, {
-            x: conditions.isDesktop ? side * 60 : 0,
-            y: conditions.isDesktop ? 0 : 30,
-            autoAlpha: 0,
-            duration: 0.8,
-            delay: conditions.isDesktop ? 0.3 + i * 0.15 : 0,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: conditions.isDesktop ? q("[data-stage]")[0] : card,
-              start: conditions.isDesktop ? "top 70%" : "top 90%",
-              toggleActions,
-            },
+        // Side components exist only from md up
+        if (conditions.isDesktop) {
+          q("[data-card]").forEach((card, i) => {
+            const side = card.dataset.card === "left" ? -1 : 1;
+            gsap.from(card, {
+              x: side * 60,
+              autoAlpha: 0,
+              duration: 0.8,
+              delay: 0.3 + i * 0.15,
+              ease: "power3.out",
+              scrollTrigger: { trigger: q("[data-stage]")[0], start: "top 70%", toggleActions },
+            });
           });
-        });
 
-        // Check mark and program tags pop in
-        [q("[data-check]"), q("[data-chip]")].forEach((items) => {
-          gsap.from(items, {
-            scale: 0,
-            autoAlpha: 0,
-            duration: 0.5,
-            stagger: 0.12,
-            delay: conditions.isDesktop ? 0.9 : 0.2,
-            ease: "back.out(2)",
-            scrollTrigger: { trigger: items[0], start: "top 92%", toggleActions },
+          // Check mark and program tags pop in
+          [q("[data-check]"), q("[data-chip]")].forEach((items) => {
+            gsap.from(items, {
+              scale: 0,
+              autoAlpha: 0,
+              duration: 0.5,
+              stagger: 0.12,
+              delay: 0.9,
+              ease: "back.out(2)",
+              scrollTrigger: { trigger: items[0], start: "top 92%", toggleActions },
+            });
           });
-        });
+        }
       }
     );
 
@@ -127,7 +125,7 @@ export default function FitMomAppSection({
 
         <div className="relative mt-10 sm:mt-14">
           {/* Phone stage */}
-          <div data-stage className="relative h-[420px] overflow-hidden sm:h-[500px] lg:overflow-visible">
+          <div data-stage className="relative h-[420px] overflow-hidden [-webkit-mask-image:linear-gradient(to_bottom,black_55%,transparent_96%)] [mask-image:linear-gradient(to_bottom,black_55%,transparent_96%)] sm:h-[500px]">
             <div data-phone className="absolute inset-x-0 top-0 flex justify-center">
               <img
                 data-float
@@ -136,24 +134,20 @@ export default function FitMomAppSection({
                 className="w-[min(78vw,300px)] max-w-none shrink-0 self-start drop-shadow-2xl sm:w-[390px]"
               />
             </div>
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-32 bg-gradient-to-t from-white via-white/80 to-transparent sm:h-48"
-            />
           </div>
 
-          {/* Grid on mobile, floating cards from md up */}
-          <div className="mt-4 grid grid-cols-2 gap-3 md:contents">
+          {/* Hidden on mobile, floating cards from md up */}
+          <div className="hidden md:contents">
             <Photo from="left" src={leftImage} alt="Mom exercising at home" className="lg:left-0 lg:top-10" />
             <Photo from="right" src={rightImage} alt="Group fitness class" className="lg:right-0 lg:top-0" />
 
-            <div data-card="right" className={`${CARD} min-w-0 p-3 text-left text-sm sm:p-4 md:absolute md:right-[6%] md:top-40 md:z-20 md:w-52 lg:right-[12%]`}>
+            <div data-card="right" className={`${CARD} min-w-0 p-4 text-left text-sm md:absolute md:right-[6%] md:top-40 md:z-20 md:w-52 lg:right-[12%]`}>
               <p className="font-semibold">Next live session</p>
               <p className="text-neutral-500">Tue, 7:00 AM</p>
               <p className="mt-3 inline-block rounded-md bg-yellow-100 px-2 py-1 text-xs font-medium">Spot booked</p>
             </div>
 
-            <div data-card="left" className={`${CARD} flex min-w-0 flex-col items-start gap-2 p-3 text-left text-sm sm:flex-row sm:items-center sm:gap-3 sm:p-4 md:absolute md:bottom-16 md:left-[6%] md:z-20 md:w-64 lg:left-[10%]`}>
+            <div data-card="left" className={`${CARD} flex min-w-0 items-center gap-3 p-4 text-left text-sm md:absolute md:bottom-16 md:left-[6%] md:z-20 md:w-64 lg:left-[10%]`}>
               <span data-check aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-black font-bold text-yellow-400">✓</span>
               <div>
                 <p className="font-semibold">Workout complete</p>
@@ -161,9 +155,9 @@ export default function FitMomAppSection({
               </div>
             </div>
 
-            <div className="col-span-2 mt-3 md:absolute md:bottom-16 md:right-0 md:z-20 md:mt-0 md:text-right">
+            <div className="md:absolute md:bottom-16 md:right-0 md:z-20 md:text-right">
               <p className="font-medium">Programs inside</p>
-              <ul className="mt-3 flex flex-wrap justify-center gap-2 md:max-w-[240px] md:justify-end">
+              <ul className="mt-3 flex flex-wrap gap-2 md:max-w-[240px] md:justify-end">
                 {["Strength", "Yoga", "Low impact"].map((p) => (
                   <li data-chip key={p} className={`${CARD} px-4 py-2 text-sm text-neutral-600`}>{p}</li>
                 ))}

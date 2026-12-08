@@ -67,26 +67,26 @@ export default function Features() {
         Everything you need, in one place.
       </h2>
 
-      <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 md:gap-5 lg:grid-cols-4">
+      <ul className="m-0 grid list-none grid-cols-2 gap-3 p-0 md:gap-5 lg:grid-cols-4">
         {FEATURES.map((f, i) => (
           <li
             key={f.title}
             data-card
             style={{ backgroundColor: f.bg, color: f.fg }}
-            className="flex min-h-[15rem] flex-col justify-between rounded-3xl p-6 transition-transform duration-500 ease-out will-change-transform hover:-translate-y-2 hover:-rotate-2 md:min-h-[22rem] md:p-7"
+            className="flex min-h-[13rem] min-w-0 flex-col justify-between gap-4 rounded-2xl p-4 transition-transform duration-500 ease-out will-change-transform hover:-translate-y-2 hover:-rotate-2 sm:min-h-[15rem] sm:rounded-3xl sm:p-6 md:min-h-[22rem] md:p-7"
           >
             <span
               aria-hidden="true"
-              className="text-[3.5rem] font-black leading-none tracking-[-0.05em] md:text-[4.5rem]"
+              className="text-[2.5rem] font-black leading-none tracking-[-0.05em] sm:text-[3.5rem] md:text-[4.5rem]"
             >
               {String(i + 1).padStart(2, "0")}
             </span>
 
             <div>
-              <h3 className="m-0 text-2xl font-extrabold leading-[1.1] tracking-[-0.03em] md:text-[1.7rem]">
+              <h3 className="m-0 break-words text-[0.95rem] font-extrabold leading-[1.15] tracking-[-0.03em] sm:text-2xl md:text-[1.7rem]">
                 {f.title}
               </h3>
-              <p className="m-0 mt-3 text-[0.95rem] font-medium leading-[1.35] tracking-tight opacity-80 md:text-base">
+              <p className="m-0 mt-2 text-[0.8rem] font-medium leading-[1.35] tracking-tight opacity-80 sm:mt-3 sm:text-[0.95rem] md:text-base">
                 {f.text}
               </p>
             </div>

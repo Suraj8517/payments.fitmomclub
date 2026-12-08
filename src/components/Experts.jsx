@@ -78,7 +78,7 @@ export default function TeamSection({ team = TEAM }) {
   }, [team]);
 
   return (
-    <section ref={root} aria-label="Our team" className="overflow-x-clip bg-white pb-14 font-sans text-black md:pb-24">
+    <section ref={root} aria-label="Our team" className="overflow-x-clip bg-white  font-sans text-black ">
       <div data-stage className="relative">
         <div data-pin className="relative z-0 flex h-[100svh] items-center">
           <h2

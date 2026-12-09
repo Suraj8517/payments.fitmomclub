@@ -269,9 +269,9 @@ export default function Testimonials({
       </div>
 
       {/* ---------- testimonial text ---------- */}
-      <div className="relative grid flex-1 min-w-0 ">
+      <div className="relative grid min-w-0 flex-1">
         {/* prev / next */}
-        <div className="absolute right-5 top-4 z-10 flex  gap-2.5 md:right-8 md:top-6 md:gap-3 pb-12 lg:right-[2.5vw] lg:top-[2.97vw] lg:gap-[0.73vw]" role="group" aria-label="Browse testimonials">
+        <div className="absolute right-5 top-4 z-10 flex gap-2.5 md:right-8 md:top-6 md:gap-3 lg:right-[2.5vw] lg:top-[2.97vw] lg:gap-[0.73vw]" role="group" aria-label="Browse testimonials">
           <button onClick={() => goTo((active - 1 + n) % n)} aria-label="Previous testimonial" className={btn}><Chevron dir="prev" /></button>
           <button onClick={() => goTo((active + 1) % n)} aria-label="Next testimonial" className={btn}><Chevron dir="next" /></button>
         </div>
@@ -284,7 +284,7 @@ export default function Testimonials({
             aria-roledescription="slide"
             aria-label={`${i + 1} of ${n}`}
             className={
-              "relative col-start-1 row-start-1 flex flex-col justify-center px-5 pb-24 pt-10 md:px-8 md:pb-28 md:pt-14 lg:px-[2.5vw] lg:pb-[1.67vw] lg:pt-[8vw]" +
+              "relative col-start-1 row-start-1 flex flex-col justify-center px-5 pb-24 pt-20 md:px-8 md:pb-28 md:pt-28 lg:px-[2.5vw] lg:pb-[1.67vw] lg:pt-[8vw]" +
               (i === 0 ? "" : " invisible")
             }
           >
@@ -292,14 +292,14 @@ export default function Testimonials({
               <Quote text={t.quote} />
               <div data-meta>
                 <p className="m-0 text-[clamp(16px,4.6vw,22px)] font-semibold leading-[1.083] lg:text-[clamp(16px,1.25vw,30px)]">{t.name}</p>
-                <p className="m-0 mt-[1.1em] text-[13px] md:text-[15px] font-medium leading-[1.19] text-[#979797] lg:mt-[1.44em] lg:text-[clamp(13px,0.835vw,20px)]">{t.company}</p>
+                <p className="m-0 mt-[1.1em] text-[13px] font-medium leading-[1.19] text-[#979797] md:text-[15px] lg:mt-[1.44em] lg:text-[clamp(13px,0.835vw,20px)]">{t.company}</p>
               </div>
             </div>
 
             <div
               data-count
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-4 right-5 -z-0 text-[52px] md:bottom-6 md:right-8 md:text-[72px] font-bold leading-none tracking-[-0.04em] text-[#eee] lg:bottom-[1.67vw] lg:right-[2.5vw] lg:text-[5vw]"
+              className="pointer-events-none absolute bottom-4 right-5 -z-0 text-[52px] font-bold leading-none tracking-[-0.04em] text-[#eee] md:bottom-6 md:right-8 md:text-[72px] lg:bottom-[1.67vw] lg:right-[2.5vw] lg:text-[5vw]"
             >
               /{i + 1}
             </div>

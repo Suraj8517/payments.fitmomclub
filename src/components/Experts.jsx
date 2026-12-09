@@ -1,9 +1,9 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import vignesh from "../assets/team/vignesh.png";
-import sarvesh from "../assets/team/sarvesh.png";
-import pritika from "../assets/team/pritika-team.png";
+import jananie from "../assets/team/jananie.png";
+import suha from "../assets/team/suha.png";
+import dhanya from "../assets/team/dhanya.png";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -11,9 +11,9 @@ const HEADLINE =
   "FitMom Club is here for every stage of motherhood. We bring workouts, nutrition and expert support together, so looking after yourself feels simple.";
 
 const TEAM = [
-  { name: "Mr. Vignesh Prabakaran", role: "Founder & Chief Business Director", image: vignesh },
-  { name: "Mr. Sarvesh Prabakaran", role: "Co Founder & CEO", image: sarvesh },
-  { name: "Ms. Pritika Srinivasan", role: "Co-Founder and Chief Evangelist", image: pritika },
+  { name: "Dr Jananie V", role: "SME - Fitness", image: jananie },
+  { name: "Ms Suha Chandramouli", role: "SME - Nutrition", image: suha },
+  { name: "Ms Dhanya R", role: "SME - Nutrition", image: dhanya },
 ];
 
 // Desktop vertical offsets: the middle card leads

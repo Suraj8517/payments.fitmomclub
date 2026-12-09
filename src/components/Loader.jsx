@@ -96,7 +96,7 @@ export default function Loader({ onDone }) {
             <text {...TEXT} className="fill-neutral-200 motion-reduce:fill-black">{TITLE}</text>
             <g clipPath={`url(#${clipId})`} className="motion-reduce:hidden">
               <g data-level transform="translate(0 130)">
-                <path data-wave-back d={WAVE} className="fill-neutral-500" />
+                <path data-wave-back d={WAVE} className="fill-[#f9d852]" />
                 <g transform="translate(0 8)">
                   <path data-wave-front d={WAVE} className="fill-black" />
                 </g>

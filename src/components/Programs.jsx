@@ -67,7 +67,7 @@ function PlanCard({ plan, index, k, flat, onChoose, count }) {
           {/* details */}
           <div className="min-w-0 flex-1">
             <p className="text-[14px] font-semibold uppercase tracking-wide text-neutral-500 md:text-[15px] md:normal-case md:tracking-normal">{plan.tag}</p>
-            <h3 className="mt-1 text-[clamp(1.9rem,8vw,2.3rem)] font-black leading-[0.9] tracking-[-0.045em] text-balance md:text-[clamp(2.6rem,4vw,4rem)] md:tracking-[-0.05em]">{plan.name}</h3>
+            <h3 className="mt-1 text-[clamp(1.9rem,8vw,2.3rem)] font-black leading-[1] tracking-[-0.045em] text-balance md:text-[clamp(2.6rem,4vw,4rem)] md:tracking-[-0.05em]">{plan.name}</h3>
             <p className="mt-2 text-[16px] font-medium leading-snug text-neutral-800 md:text-[1.05rem]">For {plan.for.toLowerCase()}</p>
 
             <div className="mt-4 flex gap-5" role="group" aria-label={`${plan.name} plan length`}>

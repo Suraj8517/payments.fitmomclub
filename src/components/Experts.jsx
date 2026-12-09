@@ -16,7 +16,6 @@ const TEAM = [
   { name: "Ms Dhanya R", role: "SME - Nutrition", image: dhanya },
 ];
 
-// Desktop vertical offsets: the middle card leads
 const OFFSETS = ["md:mt-24", "md:mt-0", "md:mt-40"];
 
 export default function TeamSection({ team = TEAM }) {

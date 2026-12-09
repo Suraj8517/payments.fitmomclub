@@ -43,7 +43,6 @@ export default function TeamSection({ team = TEAM }) {
         scrollTrigger: { trigger: "[data-stage]", start: "top 80%", end: "top -40%", scrub: 1.5 },
       });
 
-      // Headline fades as the cards slide over it
       gsap.to("[data-title]", {
         autoAlpha: 0, // fully hidden once the photos line up
         ease: "none",

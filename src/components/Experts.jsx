@@ -37,7 +37,6 @@ export default function TeamSection({ team = TEAM }) {
         pinSpacing: false,
       });
 
-      // Words appear in scattered order while the headline is pinned
       gsap.from("[data-word]", {
         opacity: 0,
         stagger: { each: 0.08, from: "random" },

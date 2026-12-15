@@ -14,6 +14,7 @@ const TEXT = {
   fontWeight: 700,
 };
 const MAX_WAIT = 6000; // never trap visitors on a slow connection
+const HARD_STOP = MAX_WAIT + 3500; // last resort if the animation itself ever stalls (iOS Low Power Mode, throttled tabs)
 
 // Resolves when the page's eager images and fonts are ready
 function siteReady() {
@@ -42,10 +43,15 @@ export default function Loader({ onDone }) {
     // Stop the page scrolling behind the loader
     const overflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    let finished = false;
     const finish = () => {
+      if (finished) return;
+      finished = true;
+      clearTimeout(failsafe);
       document.body.style.overflow = overflow;
       done.current?.();
     };
+    const failsafe = setTimeout(finish, HARD_STOP);
 
     const mm = gsap.matchMedia(root);
     let active = true;
@@ -74,6 +80,7 @@ export default function Loader({ onDone }) {
 
     return () => {
       active = false;
+      clearTimeout(failsafe);
       mm.revert();
       document.body.style.overflow = overflow;
     };

@@ -44,7 +44,6 @@ export const defaultImages = [
 ];
 
 const css = `
-@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap');
 .tm-root{font-family:'Inter',ui-sans-serif,system-ui,sans-serif;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
 `;
 

@@ -12,6 +12,7 @@ const css = `
 @keyframes px-nudge{50%{transform:translateX(8px)}}
 .px-scroll{scrollbar-width:thin;scrollbar-color:currentColor transparent}
 .px-track{scrollbar-width:none}.px-track::-webkit-scrollbar{display:none}
+.px-root button,.px-root a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 `;
 
 const ICONS = {
@@ -46,7 +47,7 @@ function PlanCard({ plan, index, k, flat, onChoose, count }) {
           {/* poster */}
           <div
             style={{ background: plan.bg, "--r": index % 2 ? "2.2deg" : "-2.2deg" }}
-            className={`relative isolate flex aspect-[2/1] w-full overflow-hidden text-white flex-none rotate-[var(--r)] flex-col justify-between p-4 transition-transform duration-500 ease-out group-hover:rotate-0 group-focus-within:rotate-0 motion-reduce:transition-none aspect-1/2 md:aspect-[3/4] md:w-[390px] md:p-7`}
+            className="relative isolate flex aspect-[2/1] w-full flex-none rotate-[var(--r)] flex-col justify-between overflow-hidden p-3.5 text-white shadow-[0_18px_36px_-18px_rgba(0,0,0,0.5)] transition-transform duration-500 ease-out group-hover:rotate-0 group-focus-within:rotate-0 motion-reduce:transition-none md:aspect-[3/4] md:w-[390px] md:p-7 md:shadow-none"
           >
             {plan.img && (
               <picture>
@@ -62,42 +63,66 @@ function PlanCard({ plan, index, k, flat, onChoose, count }) {
               </picture>
             )}
             <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/70 via-black/5 to-black/35" />
+
+            {/* mobile: plan tag sits on the poster as a chip (saves vertical space below) */}
+            <span className="relative self-start bg-white px-3 py-1.5 text-[12px] font-extrabold uppercase leading-none tracking-wide text-black md:hidden">
+              {plan.tag}
+            </span>
           </div>
 
           {/* details */}
           <div className="min-w-0 flex-1">
-            <p className="text-[14px] font-semibold uppercase tracking-wide text-neutral-500 md:text-[15px] md:normal-case md:tracking-normal">{plan.tag}</p>
-            <h3 className="mt-1 text-[clamp(1.9rem,8vw,2.3rem)] font-black leading-[1] tracking-[-0.045em] text-balance md:text-[clamp(2.6rem,4vw,4rem)] md:tracking-[-0.05em]">{plan.name}</h3>
-            <p className="mt-2 text-[16px] font-medium leading-snug text-neutral-800 md:text-[1.05rem]">For {plan.for.toLowerCase()}</p>
+            <p className="hidden text-[15px] font-semibold tracking-normal text-neutral-500 md:block">{plan.tag}</p>
+            <h3 className="text-[clamp(1.9rem,8vw,2.3rem)] font-black leading-[1] tracking-[-0.045em] text-balance md:mt-1 md:text-[clamp(2.6rem,4vw,4rem)] md:tracking-[-0.05em]">{plan.name}</h3>
+            <p className="mt-1.5 text-[16px] font-medium leading-snug text-neutral-700 md:mt-2 md:text-[1.05rem] md:text-neutral-800">For {plan.for.toLowerCase()}</p>
 
-            <div className="mt-4 flex gap-5" role="group" aria-label={`${plan.name} plan length`}>
+            {/* plan length: segmented control on mobile, underline tabs on desktop */}
+            <div
+              className="mt-4 grid grid-cols-3 border-2 border-black md:flex md:gap-5 md:border-0"
+              role="group"
+              aria-label={`${plan.name} plan length`}
+            >
               {["6", "9", "12"].map((m) => (
                 <button
                   key={m}
                   aria-pressed={months === m}
                   onClick={() => setMonths(m)}
-                  className={`min-h-[44px] border-b-2 text-[15px] font-extrabold tracking-tight transition-opacity md:min-h-0 md:pb-1 md:text-[16px] ${FOCUS} ${months === m ? "border-black" : "border-transparent opacity-45 hover:opacity-70"}`}
+                  className={`min-h-[44px] border-black text-[15px] font-extrabold tracking-tight transition-colors first:border-l-0 [&:not(:first-child)]:border-l-2 md:min-h-0 md:border-b-2 md:border-l-0 md:[&:not(:first-child)]:border-l-0 md:pb-1 md:text-[16px] md:transition-opacity ${FOCUS} ${
+                    months === m
+                      ? "bg-black text-white md:bg-transparent md:text-black"
+                      : "bg-transparent text-black/70 md:border-transparent md:text-black md:opacity-45 md:hover:opacity-70"
+                  }`}
                 >
                   {m} months
                 </button>
               ))}
             </div>
 
-            <ul className={"mt-2 text-[15px] font-medium leading-[1.4] md:mt-4 md:text-[1rem] md:leading-snug " + (open ? "px-scroll max-h-[220px] overflow-y-auto overscroll-contain pr-2 md:max-h-[260px]" : "")}>
+            <ul className={"mt-3 text-[15px] font-medium leading-[1.4] md:mt-4 md:text-[1rem] md:leading-snug " + (open ? "px-scroll max-h-[220px] overflow-y-auto overscroll-contain pr-2 md:max-h-[260px]" : "")}>
               {shown.map((f) => (
-                <li key={f} className="border-t border-black/15 py-2.5 md:py-[11px]">{f}</li>
+                <li key={f} className="flex items-start gap-2.5 border-t border-black/15 py-2.5 md:block md:py-[11px]">
+                  <span className="mt-[2px] flex h-[18px] w-[18px] flex-none items-center justify-center rounded-full bg-black text-white md:hidden">
+                    <Icon name="Check" className="h-[11px] w-[11px]" />
+                  </span>
+                  <span className="min-w-0">{f}</span>
+                </li>
               ))}
             </ul>
 
             {plan.features.length > 4 && (
-              <button className={`mt-1 min-h-[44px] text-[16px] font-extrabold underline underline-offset-[3px] md:min-h-0 ${FOCUS}`} aria-expanded={open} onClick={() => setOpen(!open)}>
+              <button
+                className={`mt-1 inline-flex min-h-[44px] items-center gap-1.5 text-[16px] font-extrabold underline underline-offset-[3px] md:min-h-0 ${FOCUS}`}
+                aria-expanded={open}
+                onClick={() => setOpen(!open)}
+              >
                 {open ? "Show less" : `Show all ${plan.features.length} inclusions`}
+                <Icon name="DownArrow" className={`h-4 w-4 transition-transform duration-200 md:hidden ${open ? "rotate-180" : ""}`} />
               </button>
             )}
 
             <button
               onClick={() => onChoose(plan.name, months)}
-              className={`mt-3 flex h-[52px] w-full items-center justify-between bg-black px-4 text-[16px] font-extrabold uppercase tracking-tight text-white transition-opacity hover:opacity-80 active:opacity-80 md:mt-[22px] md:h-[60px] md:w-fit md:min-w-[290px] md:gap-10 md:px-5 md:text-[17px] ${FOCUS}`}
+              className={`mt-3 flex h-[54px] w-full items-center justify-between bg-black px-5 text-[16px] font-extrabold uppercase tracking-tight text-white shadow-[0_12px_24px_-12px_rgba(0,0,0,0.6)] transition duration-150 hover:opacity-80 active:scale-[0.98] active:opacity-80 md:mt-[22px] md:h-[60px] md:w-fit md:min-w-[290px] md:gap-10 md:shadow-none md:active:scale-100 md:text-[17px] ${FOCUS}`}
             >
               Choose Program
               <span className="block h-[22px] w-[22px]"><Icon name="Arrow" /></span>
@@ -108,6 +133,11 @@ function PlanCard({ plan, index, k, flat, onChoose, count }) {
     </div>
   );
 }
+
+const Q_REDUCED = "(prefers-reduced-motion: reduce)";
+const Q_MOBILE = "(max-width: 767px)";
+const Q_SHORT = "(max-height: 520px) and (orientation: landscape)"; // phones on their side
+const matches = (q) => typeof window !== "undefined" && window.matchMedia(q).matches;
 
 export default function Plans({
   plans = defaultPlans,
@@ -120,11 +150,14 @@ export default function Plans({
   const sec = useRef(null), track = useRef(null), st = useRef(null);
   const lastW = useRef(0);
   const [k, setK] = useState(1);
-  const [reduced, setReduced] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
+  const [reduced, setReduced] = useState(() => matches(Q_REDUCED));
+  const [isMobile, setIsMobile] = useState(() => matches(Q_MOBILE));
+  const [short, setShort] = useState(() => matches(Q_SHORT));
   const [active, setActive] = useState(0);
   const total = plans.length + 2; // intro + plans + outro
-  const flat = reduced;
+  // Phones (and reduced-motion users) get a native swipe carousel instead of the
+  // pinned, scroll-jacked track: pinning + CSS zoom + snap is what iOS Safari chokes on.
+  const flat = reduced || isMobile || short;
 
   useEffect(() => {
     const mq = (q, set) => {
@@ -133,9 +166,10 @@ export default function Plans({
       f(); m.addEventListener("change", f);
       return () => m.removeEventListener("change", f);
     };
-    const a = mq("(prefers-reduced-motion: reduce)", setReduced);
-    const b = mq("(max-width: 767px)", setIsMobile);
-    return () => { a(); b(); };
+    const a = mq(Q_REDUCED, setReduced);
+    const b = mq(Q_MOBILE, setIsMobile);
+    const c = mq(Q_SHORT, setShort);
+    return () => { a(); b(); c(); };
   }, []);
 
   useEffect(() => {
@@ -209,7 +243,7 @@ export default function Plans({
     if (!s) return;
     if (flat) {
       const t = track.current;
-      t.scrollTo({ left: s.offsetLeft - (t.clientWidth - s.offsetWidth) / 2 });
+      t.scrollTo({ left: s.offsetLeft - (t.clientWidth - s.offsetWidth) / 2, behavior: reduced ? "auto" : "smooth" });
       return;
     }
     const d = Math.max(1, track.current.scrollWidth - window.innerWidth);
@@ -240,14 +274,14 @@ export default function Plans({
     setActive(best);
   };
 
-  const ctrl = `flex h-12 w-12 flex-none items-center justify-center bg-black text-white active:opacity-80 disabled:opacity-30 ${FOCUS}`;
+  const ctrl = `flex h-12 w-12 flex-none items-center justify-center bg-black text-white transition duration-150 active:scale-95 active:opacity-80 disabled:opacity-30 disabled:active:scale-100 ${FOCUS}`;
 
   return (
     <section
       id="programs"
       ref={sec}
       aria-label="Plans"
-      className={`relative bg-white font-sans text-black antialiased ${flat ? "py-14" : "h-svh overflow-hidden"}`}
+      className={`px-root relative bg-white font-sans text-black antialiased ${flat ? "py-14" : "h-svh overflow-hidden"}`}
     >
       <style>{css}</style>
       <div className={"flex flex-col " + (flat ? "" : "h-full")}>
@@ -256,20 +290,20 @@ export default function Plans({
             ref={track}
             onFocus={onFocus}
             onScroll={onTrackScroll}
-            className={"relative flex items-center will-change-transform " +
+            className={"relative flex items-center " +
               (flat
-                ? "px-track snap-x snap-mandatory gap-4 overflow-x-auto px-4 py-6 md:gap-12 md:px-[6vw]"
-                : "h-full w-max gap-0 md:gap-[clamp(28px,3vw,56px)] md:px-[clamp(20px,6vw,110px)]")}
+                ? "px-track snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-4 py-6 md:gap-12 md:px-[6vw]"
+                : "h-full w-max gap-0 will-change-transform md:gap-[clamp(28px,3vw,56px)] md:px-[clamp(20px,6vw,110px)]")}
           >
             {/* intro */}
             <div data-slide className={"flex flex-none items-center " + (flat ? "min-h-[420px] w-full snap-center snap-always md:w-max" : "w-screen px-5 md:w-max md:px-0")}>
               <div className="relative w-max max-w-full py-2" style={flat ? undefined : { zoom: k, "--k": k }}>
-                <p className="mb-5 inline-block -rotate-3 bg-black px-4 py-2 text-[clamp(14px,3.8vw,16px)] font-extrabold uppercase leading-tight tracking-tight text-white md:text-[clamp(14px,1.2vw,20px)]">{sticker}</p>
-                <h2 className={`${HEAD} m-0 whitespace-nowrap text-[clamp(4.4rem,16vw,6.6rem)] md:text-[clamp(2.5rem,7.5vw,6.8rem)] md:leading-[0.88] md:tracking-[-0.055em]`}>
+                <p className="mb-5 inline-block -rotate-3 bg-black px-4 py-2 text-[clamp(14px,3.8vw,16px)] font-extrabold uppercase leading-tight tracking-tight text-white shadow-[0_10px_20px_-10px_rgba(0,0,0,0.5)] md:text-[clamp(14px,1.2vw,20px)] md:shadow-none">{sticker}</p>
+                <h2 className={`${HEAD} m-0 text-[clamp(2.4rem,12vw,4.4rem)] md:whitespace-nowrap md:text-[clamp(2.5rem,7.5vw,6.8rem)] md:leading-[0.88] md:tracking-[-0.055em]`}>
                   {headline.map((l) => <span key={l} className="block">{l}</span>)}
                 </h2>
-                <p className="mt-6 max-w-[calc((100vw-40px)/var(--k,1))] text-[clamp(16px,4.2vw,18px)] font-medium leading-[1.45] text-neutral-800 md:max-w-[580px] md:text-[clamp(18px,1.55vw,24px)] md:leading-snug md:text-black">{lede}</p>
-                <span className="mt-6 inline-flex items-center gap-3 text-[16px] font-extrabold uppercase tracking-tight" aria-hidden="true">
+                <p className="mt-6 max-w-[calc((100vw-40px)/var(--k,1))] text-[clamp(16px,4.2vw,18px)] font-medium leading-[1.5] text-neutral-700 md:max-w-[580px] md:text-[clamp(18px,1.55vw,24px)] md:leading-snug md:text-black">{lede}</p>
+                <span className="mt-7 inline-flex items-center gap-3 border-2 border-black px-4 py-2.5 text-[16px] font-extrabold uppercase tracking-tight md:mt-6 md:border-0 md:p-0" aria-hidden="true">
                   {isMobile || reduced ? "scroll" : "Keep scrolling"}
                   <Icon name="Arrow" className="h-7 w-7 animate-[px-nudge_1.6s_ease-in-out_infinite] motion-reduce:animate-none" />
                 </span>
@@ -281,10 +315,10 @@ export default function Plans({
             {/* outro */}
             <div data-slide className={"flex-none " + (flat ? "flex min-h-[320px] w-full snap-center snap-always flex-col justify-center md:w-[min(84vw,480px)]" : "w-screen px-5 md:w-[min(84vw,480px)] md:px-0 md:pr-[4vw]")}>
               <h3 className={`${HEAD} m-0 text-[clamp(2.4rem,11vw,3.4rem)] md:text-[clamp(3.2rem,6vw,6.2rem)]`}>Not sure which one?</h3>
-              <p className="mb-6 mt-5 text-[16px] font-medium leading-[1.45] text-neutral-800 md:text-[20px] md:leading-snug md:text-black">
+              <p className="mb-6 mt-5 text-[16px] font-medium leading-[1.5] text-neutral-700 md:text-[20px] md:leading-snug md:text-black">
                 Tell us about your goals and health history and we’ll point you to the right plan.
               </p>
-              <a href={help.href} className={`inline-flex h-14 items-center gap-2.5 self-start bg-black px-6 text-[17px] font-extrabold uppercase tracking-tight text-white transition-opacity hover:opacity-80 active:opacity-80 md:text-[18px] ${FOCUS}`}>
+              <a href={help.href} className={`inline-flex h-14 items-center justify-between gap-2.5 self-stretch bg-black px-6 text-[17px] font-extrabold uppercase tracking-tight text-white transition duration-150 hover:opacity-80 active:scale-[0.98] active:opacity-80 md:justify-start md:self-start md:text-[18px] md:active:scale-100 ${FOCUS}`}>
                 {help.label}
                 <span className="block h-[22px] w-[22px]"><Icon name="Arrow" /></span>
               </a>
@@ -294,20 +328,20 @@ export default function Plans({
 
         {/* mobile controls */}
         {isMobile && (
-          <div className="flex items-center justify-between gap-3 px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-2" role="group" aria-label="Browse plans">
+          <div className="flex items-center justify-between gap-3 border-t border-black/10 px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3" role="group" aria-label="Browse plans">
             <button onClick={() => goToSlide(Math.max(0, active - 1))} disabled={active === 0} aria-label="Previous" className={ctrl}>
               <Icon name="Back" className="h-5 w-5" />
             </button>
-            <div className="flex flex-wrap items-center justify-center gap-1">
+            <div className="flex min-w-0 flex-1 flex-wrap items-center justify-center">
               {Array.from({ length: total }, (_, i) => (
                 <button
                   key={i}
                   onClick={() => goToSlide(i)}
                   aria-label={`Go to ${i === 0 ? "intro" : i === total - 1 ? "help" : plans[i - 1].name}`}
                   aria-current={active === i}
-                  className={`group/dot flex h-6 w-6 items-center justify-center ${FOCUS}`}
+                  className={`group/dot flex h-11 w-5 items-center justify-center ${FOCUS}`}
                 >
-                  <span className={`block h-2.5 rounded-full border-2 border-black transition-all duration-200 ${active === i ? "w-6 bg-black" : "w-2.5 bg-transparent"}`} />
+                  <span className={`block h-2.5 rounded-full border-2 border-black transition-all duration-200 ${active === i ? "w-5 bg-black" : "w-2.5 bg-transparent"}`} />
                 </button>
               ))}
             </div>

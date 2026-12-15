@@ -12,7 +12,7 @@ import TeamSection from "../components/Experts";
 
 export default function Home() {
   return (
-    <div className="relative overflow-hidden bg-white font-sans text-black">
+    <div className="relative overflow-x-clip bg-white font-sans text-black">
       <Header />
       <Hero />
       <Stats/>

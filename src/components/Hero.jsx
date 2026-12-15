@@ -19,7 +19,7 @@ export default function Hero() {
   const root = useRef(null);
   const cardRefs = useRef([]);
   const stripRef = useRef(null); // sticky mobile CTA
-  const ready = useRef(false);
+  const ready = useRef(false); // true only when cards are resting in place
 
   useLayoutEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -64,7 +64,6 @@ export default function Hero() {
       });
     };
 
-    // Sticky strip: slide up into view / slide down out of view
     const showStrip = () =>
       gsap.to(stripRef.current, {
         yPercent: 0,
@@ -133,6 +132,36 @@ export default function Hero() {
     });
   };
 
+  // Jump to the first plan card inside the pinned, horizontally scrolling Plans section
+  const goToFirstProgram = (e) => {
+    e.preventDefault();
+    const sec = document.getElementById("programs");
+    const slide = sec?.querySelectorAll("[data-slide]")[1]; // 0 = intro, 1 = first plan
+    const pin =
+      ScrollTrigger.getById("plans-pin") ||
+      ScrollTrigger.getAll().find((t) => t.pin && t.trigger === sec);
+
+    console.log("goToFirstProgram", { sec, pin, slide }); // remove after testing
+
+    if (!sec) return;
+    if (!pin || !slide) {
+      sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
+    const track = slide.parentElement;
+    const d = Math.max(1, track.scrollWidth - window.innerWidth);
+    const x = Math.min(
+      d,
+      Math.max(0, slide.offsetLeft + slide.offsetWidth / 2 - window.innerWidth / 2)
+    );
+    const top = pin.start + (x / d) * (pin.end - pin.start);
+
+    // If you use Lenis, expose it as window.lenis and it will be used here
+    if (window.lenis) window.lenis.scrollTo(top);
+    else window.scrollTo({ top, behavior: "smooth" });
+  };
+
   return (
     <section
       ref={root}
@@ -196,49 +225,48 @@ export default function Hero() {
         </h1>
       </div>
 
-    {/* Mobile sticky buy strip (hides on scroll) */}
-<div
-  ref={stripRef}
-  className="invisible pointer-events-none fixed inset-x-0 bottom-0 z-50 px-3 md:hidden"
-  style={{ paddingBottom: "calc(env(safe-area-inset-bottom) + 0.75rem)" }}
->
-  <div className="pointer-events-auto relative flex items-center justify-between gap-4 overflow-hidden rounded-[26px] bg-gradient-to-b from-[#fff1b0] to-[#fde98a] py-3 pl-5 pr-3 shadow-[0_20px_45px_-12px_rgba(120,80,0,0.45)] ring-1 ring-[#14110d]/10">
-    {/* soft warm glow in the corner */}
-    <div className="pointer-events-none absolute -right-10 -top-16 h-40 w-40 rounded-full bg-[#ff8a00]/25 blur-3xl" />
-    {/* top hairline highlight */}
-    <div className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent" />
+      {/* Mobile sticky buy strip (hides on scroll) */}
+      <div
+        ref={stripRef}
+        className="invisible pointer-events-none fixed inset-x-0 bottom-0 z-50 px-3 md:hidden"
+        style={{ paddingBottom: "calc(env(safe-area-inset-bottom) + 0.75rem)" }}
+      >
+        <div className="pointer-events-auto relative flex items-center justify-between gap-4 overflow-hidden rounded-[26px] bg-gradient-to-b from-[#fff1b0] to-[#fde98a] py-3 pl-5 pr-3 shadow-[0_20px_45px_-12px_rgba(120,80,0,0.45)] ring-1 ring-[#14110d]/10">
+          <div className="pointer-events-none absolute -right-10 -top-16 h-40 w-40 rounded-full bg-[#ff8a00]/25 blur-3xl" />
+          <div className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent" />
 
-    <div className="relative min-w-0 leading-none">
-      <p className="text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-[#14110d]/55">
-        FitMom Club
-      </p>
-      <p className="mt-1.5 truncate text-[1.05rem] font-extrabold tracking-tight text-[#14110d]">
-        Start your journey
-      </p>
-    </div>
+          <div className="relative min-w-0 leading-none">
+            <p className="text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-[#14110d]/55">
+              FitMom Club
+            </p>
+            <p className="mt-1.5 truncate text-[1.05rem] font-extrabold tracking-tight text-[#14110d]">
+              Start your journey
+            </p>
+          </div>
 
-    <a
-      href="#programs"
-      className="group relative flex shrink-0 items-center gap-2 rounded-full bg-[#14110d] py-3 pl-5 pr-3 text-[0.9rem] font-extrabold tracking-tight text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_8px_20px_-6px_rgba(20,17,13,0.6)] transition-transform duration-200 active:scale-[0.96]"
-    >
-      Buy Program
-      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#ff8a00] text-[#14110d] transition-transform duration-200 group-active:translate-x-0.5">
-        <svg
-          viewBox="0 0 24 24"
-          className="h-3.5 w-3.5"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M5 12h14M13 6l6 6-6 6" />
-        </svg>
-      </span>
-    </a>
-  </div>
-</div>
+          <a
+            href="#programs"
+            onClick={goToFirstProgram}
+            className="group relative flex shrink-0 items-center gap-2 rounded-full bg-[#14110d] py-3 pl-5 pr-3 text-[0.9rem] font-extrabold tracking-tight text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_8px_20px_-6px_rgba(20,17,13,0.6)] transition-transform duration-200 active:scale-[0.96]"
+          >
+            Buy Program
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#ff8a00] text-[#14110d] transition-transform duration-200 group-active:translate-x-0.5">
+              <svg
+                viewBox="0 0 24 24"
+                className="h-3.5 w-3.5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
     </section>
   );
 }

@@ -61,7 +61,6 @@ function PlanCard({ plan, index, k, flat, onChoose, count }) {
               </picture>
             )}
             <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/70 via-black/5 to-black/35" />
-           
           </div>
 
           {/* details */}
@@ -138,7 +137,6 @@ export default function Plans({
     return () => { a(); b(); };
   }, []);
 
-
   useEffect(() => {
     const calc = () => {
       if (flat) return setK(1);
@@ -154,7 +152,7 @@ export default function Plans({
     calc();
     lastW.current = window.innerWidth;
     const onResize = () => {
-      if (isMobile && window.innerWidth === lastW.current) return; 
+      if (isMobile && window.innerWidth === lastW.current) return;
       lastW.current = window.innerWidth;
       calc();
     };
@@ -169,6 +167,7 @@ export default function Plans({
       const dist = () => Math.max(0, track.current.scrollWidth - window.innerWidth);
       const factor = isMobile ? 2 : 1; // mobile: a longer scroll per card
       st.current = ScrollTrigger.create({
+        id: "plans-pin", // lets Hero.jsx find this trigger
         trigger: sec.current,
         start: "top top",
         end: () => "+=" + dist() * factor,

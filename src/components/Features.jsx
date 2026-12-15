@@ -59,7 +59,6 @@ export default function Features() {
   return (
     <section
       ref={root}
-      id="programs"
       aria-label="What you get at Fitmom Club"
       className="bg-white px-5 py-14 font-sans text-black md:px-[50px] md:py-24"
     >

@@ -26,27 +26,34 @@ export default function TeamSection({ team = TEAM }) {
 
     // Desktop only: mobile stays a normal, static section
     mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
-      // Pin the headline underneath so the photos scroll over it
-      ScrollTrigger.create({
-        trigger: "[data-pin]",
-        start: "top top",
-        endTrigger: "[data-row]",
-        end: "top 10%",
-        pin: true,
-        pinSpacing: false,
-      });
+      // NOTE: the headline is pinned with CSS `position: sticky` (see markup),
+      // not ScrollTrigger `pin`. A JS pin goes stale whenever the page height
+      // changes after load (fonts, lazy images, other sections), which caused
+      // the headline to vanish and leave a big gap.
 
       gsap.from("[data-word]", {
         opacity: 0,
         stagger: { each: 0.08, from: "random" },
         ease: "none",
-        scrollTrigger: { trigger: "[data-stage]", start: "top 80%", end: "top -40%", scrub: 1.5 },
+        scrollTrigger: {
+          trigger: "[data-stage]",
+          start: "top 80%",
+          end: "top -40%",
+          scrub: 1.5,
+          invalidateOnRefresh: true,
+        },
       });
 
       gsap.to("[data-title]", {
-        autoAlpha: 0, 
+        opacity: 0,
         ease: "none",
-        scrollTrigger: { trigger: "[data-row]", start: "top 90%", end: "top 10%", scrub: true },
+        scrollTrigger: {
+          trigger: "[data-row]",
+          start: "top 90%",
+          end: "top 10%",
+          scrub: true,
+          invalidateOnRefresh: true,
+        },
       });
 
       // Each card travels at its own speed
@@ -70,13 +77,53 @@ export default function TeamSection({ team = TEAM }) {
       });
     });
 
-    return () => mm.revert();
+    // Re-measure whenever the page layout shifts after load, so trigger
+    // positions never go stale while the user sits idle.
+    let raf = 0;
+    const refresh = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => ScrollTrigger.refresh());
+    };
+
+    document.fonts?.ready.then(refresh);
+    window.addEventListener("load", refresh);
+
+    const imgs = Array.from(root.current?.querySelectorAll("img") || []);
+    imgs.forEach((img) => {
+      if (!img.complete) img.addEventListener("load", refresh, { once: true });
+    });
+
+    // Page height changes (lazy images / fonts in other sections) -> refresh.
+    // Compare heights so a refresh that doesn't change the height can't loop.
+    let lastH = document.documentElement.scrollHeight;
+    let timer = 0;
+    const ro = new ResizeObserver(() => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        const h = document.documentElement.scrollHeight;
+        if (Math.abs(h - lastH) > 2) {
+          lastH = h;
+          ScrollTrigger.refresh();
+        }
+      }, 150);
+    });
+    ro.observe(document.body);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(timer);
+      ro.disconnect();
+      window.removeEventListener("load", refresh);
+      imgs.forEach((img) => img.removeEventListener("load", refresh));
+      mm.revert();
+    };
   }, [team]);
 
   return (
     <section ref={root} aria-label="Our team" className="overflow-x-clip bg-white font-sans text-black">
       <div data-stage className="relative">
-        <div data-pin className="relative z-0 flex items-center py-12 md:h-[100svh] md:py-0">
+        {/* Desktop: sticky, so the photos scroll over the headline without any JS pin */}
+        <div data-pin className="relative z-0 flex items-center py-12 md:sticky md:top-0 md:h-[100svh] md:py-0">
           <h2
             data-title
             className="m-0 px-5 md:indent-[18%] text-[6vw] font-bold leading-[1.12] tracking-[-0.04em] md:px-6 md:text-[4.4vw]"

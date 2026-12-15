@@ -66,7 +66,7 @@ export default function Features() {
         Everything you need, in one place.
       </h2>
 
-      <ul className="m-0 grid list-none grid-cols-2 gap-3 p-0 md:gap-5 lg:grid-cols-4">
+      <ul className="m-0 grid list-none grid-cols-2 gap-3 p-0 md:gap-5 lg:grid-cols-4 mb-4">
         {FEATURES.map((f, i) => (
           <li
             key={f.title}

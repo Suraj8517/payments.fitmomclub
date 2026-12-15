@@ -271,7 +271,7 @@ export default function Plans({
                 <p className="mt-6 max-w-[calc((100vw-40px)/var(--k,1))] text-[clamp(16px,4.2vw,18px)] font-medium leading-[1.45] text-neutral-800 md:max-w-[580px] md:text-[clamp(18px,1.55vw,24px)] md:leading-snug md:text-black">{lede}</p>
                 <span className="mt-6 inline-flex items-center gap-3 text-[16px] font-extrabold uppercase tracking-tight" aria-hidden="true">
                   {isMobile || reduced ? "scroll" : "Keep scrolling"}
-                  <Icon name="DownArrow" className="h-7 w-7 animate-[px-nudge_1.6s_ease-in-out_infinite] motion-reduce:animate-none" />
+                  <Icon name="Arrow" className="h-7 w-7 animate-[px-nudge_1.6s_ease-in-out_infinite] motion-reduce:animate-none" />
                 </span>
               </div>
             </div>

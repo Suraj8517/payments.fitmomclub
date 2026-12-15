@@ -228,7 +228,7 @@ export default function Hero() {
       {/* Mobile sticky buy strip (hides on scroll) */}
       <div
         ref={stripRef}
-        className="invisible pointer-events-none fixed inset-x-0 bottom-0 z-50 px-3 md:hidden"
+        className="invisible pointer-events-none fixed inset-x-0 -bottom-1 z-50 px-3 md:hidden"
         style={{ paddingBottom: "calc(env(safe-area-inset-bottom) + 0.75rem)" }}
       >
         <div className="pointer-events-auto relative flex items-center justify-between gap-4 overflow-hidden rounded-[26px] bg-gradient-to-b from-[#fff1b0] to-[#fde98a] py-3 pl-5 pr-3 shadow-[0_20px_45px_-12px_rgba(120,80,0,0.45)] ring-1 ring-[#14110d]/10">

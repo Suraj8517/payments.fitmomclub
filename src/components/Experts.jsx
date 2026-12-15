@@ -79,7 +79,7 @@ export default function TeamSection({ team = TEAM }) {
         <div data-pin className="relative z-0 flex items-center py-12 md:h-[100svh] md:py-0">
           <h2
             data-title
-            className="m-0 px-5 indent-[18%] text-[8vw] font-bold leading-[1.12] tracking-[-0.04em] md:px-6 md:text-[4.4vw]"
+            className="m-0 px-5 md:indent-[18%] text-[6vw] font-bold leading-[1.12] tracking-[-0.04em] md:px-6 md:text-[4.4vw]"
           >
             {HEADLINE.split(" ").map((word, i) => (
               <span key={i} data-word>

@@ -58,9 +58,10 @@ export default function Loader({ onDone }) {
 
       const tl = gsap
         .timeline({ onComplete: finish })
-        .from("[data-word]", { yPercent: 110, duration: 0.8, ease: "power4.out" })
-        // water rises from below the letters to above them
-        .fromTo("[data-level]", { y: 130 }, { y: -5, duration: 2.4, ease: "sine.inOut" }, 0.5)
+        // quicker word reveal
+        .from("[data-word]", { yPercent: 110, duration: 0.5, ease: "power4.out" })
+        // water starts rising almost immediately and fills faster
+        .fromTo("[data-level]", { y: 130 }, { y: -5, duration: 1.4, ease: "sine.inOut" }, 0.1)
         // hold here until the site has loaded
         .addPause("+=0", () => ready.then(() => active && tl.play()))
         .to("[data-word]", { yPercent: -110, duration: 0.5, ease: "power3.in" })

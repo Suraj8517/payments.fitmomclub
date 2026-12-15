@@ -18,6 +18,7 @@ const ICONS = {
   Check: "M20 6 9 17l-5-5",
   Arrow: "M5 12h14M13 6l6 6-6 6",
   Back: "M19 12H5M11 6l-6 6 6 6",
+  DownArrow: "M12 5v14M6 13l6 6 6-6"
 };
 const Icon = ({ name, className = "h-full w-full" }) => (
   <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -269,8 +270,8 @@ export default function Plans({
                 </h2>
                 <p className="mt-6 max-w-[calc((100vw-40px)/var(--k,1))] text-[clamp(16px,4.2vw,18px)] font-medium leading-[1.45] text-neutral-800 md:max-w-[580px] md:text-[clamp(18px,1.55vw,24px)] md:leading-snug md:text-black">{lede}</p>
                 <span className="mt-6 inline-flex items-center gap-3 text-[16px] font-extrabold uppercase tracking-tight" aria-hidden="true">
-                  {isMobile || reduced ? "Swipe or scroll" : "Keep scrolling"}
-                  <Icon name="Arrow" className="h-7 w-7 animate-[px-nudge_1.6s_ease-in-out_infinite] motion-reduce:animate-none" />
+                  {isMobile || reduced ? "scroll" : "Keep scrolling"}
+                  <Icon name="DownArrow" className="h-7 w-7 animate-[px-nudge_1.6s_ease-in-out_infinite] motion-reduce:animate-none" />
                 </span>
               </div>
             </div>

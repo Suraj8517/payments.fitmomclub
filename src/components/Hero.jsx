@@ -18,14 +18,16 @@ const CARDS = [
 export default function Hero() {
   const root = useRef(null);
   const cardRefs = useRef([]);
-  const ready = useRef(false); // true only when cards are resting in place
+  const stripRef = useRef(null); // sticky mobile CTA
+  const ready = useRef(false);
 
   useLayoutEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let introDone = false;
     let st;
 
-    // Cards rise from the bottom to their final position (used for intro + re-entry)
+    const scrolledAway = () => st && st.scroll() > st.start;
+
     const enterCards = () => {
       gsap.killTweensOf(cardRefs.current);
       ready.current = false;
@@ -49,7 +51,6 @@ export default function Hero() {
       );
     };
 
-    // Cards move up and out of the screen
     const exitCards = () => {
       gsap.killTweensOf(cardRefs.current);
       ready.current = false;
@@ -63,15 +64,34 @@ export default function Hero() {
       });
     };
 
+    // Sticky strip: slide up into view / slide down out of view
+    const showStrip = () =>
+      gsap.to(stripRef.current, {
+        yPercent: 0,
+        autoAlpha: 1,
+        duration: reduce ? 0.01 : 0.6,
+        ease: "power3.out",
+        overwrite: true,
+      });
+
+    const hideStrip = () =>
+      gsap.to(stripRef.current, {
+        yPercent: 100,
+        autoAlpha: 0,
+        duration: reduce ? 0.01 : 0.4,
+        ease: "power3.in",
+        overwrite: true,
+      });
+
     const ctx = gsap.context(() => {
-      // Intro: text rises in, then cards
+      gsap.set(stripRef.current, { yPercent: 100 });
+
       const tl = gsap.timeline({
         delay: reduce ? 0 : 0.5,
         defaults: { duration: reduce ? 0.01 : 1.2, ease: "power4.out" },
         onComplete: () => {
           introDone = true;
-          // if user already scrolled away while intro played, send cards out
-          if (st && st.scroll() > st.start) exitCards();
+          if (scrolledAway()) exitCards();
           else ready.current = true;
         },
       });
@@ -80,14 +100,23 @@ export default function Hero() {
         "[data-intro]",
         { y: 80, autoAlpha: 0 },
         { y: 0, autoAlpha: 1, stagger: 0.12 }
-      ).add(enterCards, 0);
+      )
+        .add(enterCards, 0)
+        .add(() => {
+          if (!scrolledAway()) showStrip();
+        }, 0.6);
 
-      // Scroll: leave hero -> cards go out, return to hero -> cards re-enter
       st = ScrollTrigger.create({
         trigger: root.current,
-        start: "top -60", // after ~60px of scroll
-        onEnter: () => introDone && exitCards(),
-        onLeaveBack: () => introDone && enterCards(),
+        start: "top -60",
+        onEnter: () => {
+          hideStrip();
+          if (introDone) exitCards();
+        },
+        onLeaveBack: () => {
+          showStrip();
+          if (introDone) enterCards();
+        },
       });
     }, root);
 
@@ -107,7 +136,7 @@ export default function Hero() {
   return (
     <section
       ref={root}
-      className="relative flex min-h-svh flex-col justify-between overflow-hidden bg-white px-5 pb-0 pt-5 font-sans text-black md:px-[50px] md:pt-[40px]"
+      className="relative flex min-h-svh flex-col justify-between overflow-hidden bg-white px-5 pb-20 pt-5 font-sans text-black md:px-[50px] md:pb-0 md:pt-[40px]"
     >
       {/* Top: description + button */}
       <header className="relative z-20 pt-11 md:pt-0">
@@ -156,14 +185,60 @@ export default function Hero() {
           </span>
         </div>
 
-        {/* Two lines on mobile, one line from md up */}
-        <h1 className="mb-[1.2vw] flex select-none flex-col whitespace-nowrap text-[20vw] font-black leading-[0.78] tracking-[-0.055em] md:mb-[.5vw] md:flex-row md:gap-[0.22em] md:text-[14.4vw]">
+        <h1 className="hidden mb-[1.2vw] md:flex select-none flex-col whitespace-nowrap text-[20vw] font-black leading-[0.78] tracking-[-0.055em] md:mb-[.5vw] md:flex-row md:gap-[0.22em] md:text-[14.4vw]">
           <span>FitMom</span>
           <span className="flex items-start">
             Club
           </span>
         </h1>
+        <h1 className="md:hidden mb-[1.2vw] flex select-none flex-col whitespace-nowrap text-[12vw] font-black leading-[0.78] tracking-[-0.055em] md:mb-[.5vw] md:flex-row md:gap-[0.22em] md:text-[14.4vw]">
+          <span>FitMom Club</span>
+        </h1>
       </div>
+
+    {/* Mobile sticky buy strip (hides on scroll) */}
+<div
+  ref={stripRef}
+  className="invisible pointer-events-none fixed inset-x-0 bottom-0 z-50 px-3 md:hidden"
+  style={{ paddingBottom: "calc(env(safe-area-inset-bottom) + 0.75rem)" }}
+>
+  <div className="pointer-events-auto relative flex items-center justify-between gap-4 overflow-hidden rounded-[26px] bg-gradient-to-b from-[#fff1b0] to-[#fde98a] py-3 pl-5 pr-3 shadow-[0_20px_45px_-12px_rgba(120,80,0,0.45)] ring-1 ring-[#14110d]/10">
+    {/* soft warm glow in the corner */}
+    <div className="pointer-events-none absolute -right-10 -top-16 h-40 w-40 rounded-full bg-[#ff8a00]/25 blur-3xl" />
+    {/* top hairline highlight */}
+    <div className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent" />
+
+    <div className="relative min-w-0 leading-none">
+      <p className="text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-[#14110d]/55">
+        FitMom Club
+      </p>
+      <p className="mt-1.5 truncate text-[1.05rem] font-extrabold tracking-tight text-[#14110d]">
+        Start your journey
+      </p>
+    </div>
+
+    <a
+      href="#programs"
+      className="group relative flex shrink-0 items-center gap-2 rounded-full bg-[#14110d] py-3 pl-5 pr-3 text-[0.9rem] font-extrabold tracking-tight text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_8px_20px_-6px_rgba(20,17,13,0.6)] transition-transform duration-200 active:scale-[0.96]"
+    >
+      Buy Program
+      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#ff8a00] text-[#14110d] transition-transform duration-200 group-active:translate-x-0.5">
+        <svg
+          viewBox="0 0 24 24"
+          className="h-3.5 w-3.5"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
+      </span>
+    </a>
+  </div>
+</div>
     </section>
   );
 }

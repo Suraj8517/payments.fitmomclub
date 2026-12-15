@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Routes, Route } from "react-router-dom";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Home from "./pages/Home";
@@ -10,20 +10,21 @@ import Loader from "./components/Loader";
 export default function App() {
   const [loading, setLoading] = useState(true);
 
-  const handleLoaded = () => {
-    setLoading(false);
-    ScrollTrigger.refresh(); 
-  };
+  useEffect(() => {
+    if (!loading) ScrollTrigger.refresh();
+  }, [loading]);
 
   return (
     <>
-      {loading && <Loader onDone={handleLoaded} />}
+      {loading && <Loader onDone={() => setLoading(false)} />}
       <CursorDot />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/thank-you" element={<ThankYou />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+      {!loading && (
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/thank-you" element={<ThankYou />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      )}
     </>
   );
 }

@@ -1,9 +1,9 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import jananie from "../assets/team/jananie.png";
-import suha from "../assets/team/suha.png";
-import dhanya from "../assets/team/Dhanya.png";
+import jananie from "../assets/team/jananie.webp";
+import suha from "../assets/team/suha.webp";
+import dhanya from "../assets/team/Dhanya.webp";
 
 gsap.registerPlugin(ScrollTrigger);
 

@@ -3,7 +3,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import jananie from "../assets/team/jananie.webp";
 import suha from "../assets/team/suha.webp";
-import dhanya from "../assets/team/Dhanya.webp";
+import dhanya from "../assets/team/dhanya.webp";
 
 gsap.registerPlugin(ScrollTrigger);
 

@@ -44,7 +44,7 @@ export default function TeamSection({ team = TEAM }) {
       });
 
       gsap.to("[data-title]", {
-        autoAlpha: 0, // fully hidden once the photos line up
+        autoAlpha: 0, 
         ease: "none",
         scrollTrigger: { trigger: "[data-row]", start: "top 90%", end: "top 10%", scrub: true },
       });

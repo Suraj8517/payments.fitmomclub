@@ -36,18 +36,18 @@ function PlanCard({ plan, index, k, flat, onChoose, count }) {
   const shown = open ? plan.features : plan.features.slice(0, 4);
 
   return (
-    <div className={"flex flex-none justify-center " + (flat ? "w-full snap-center snap-always md:w-auto" : "w-screen md:w-auto")} data-card data-slide>
-      <div style={flat ? undefined : { zoom: k, "--k": k }}>
+    <div className={"flex flex-none justify-center " + (flat ? "w-full snap-center snap-always px-4 md:w-auto md:px-0" : "w-screen md:w-auto")} data-card data-slide>
+      <div className={flat ? "w-full md:w-auto" : undefined} style={flat ? undefined : { zoom: k, "--k": k }}>
         <article
           aria-label={plan.name}
-          className={`group flex flex-col gap-4 md:flex-row md:items-center md:gap-11 ${
-            flat ? "mx-auto w-full max-w-[600px] md:w-[min(91vw,950px)] md:max-w-none" : "w-[calc((100vw-32px)/var(--k))] md:w-[min(91vw,950px)]"
+          className={`group flex flex-col gap-3 md:flex-row md:items-center md:gap-11 ${
+            flat ? "mx-auto w-full max-w-[640px] md:w-[min(91vw,950px)] md:max-w-none" : "w-[calc((100vw-32px)/var(--k))] md:w-[min(91vw,950px)]"
           }`}
         >
           {/* poster */}
           <div
             style={{ background: plan.bg, "--r": index % 2 ? "2.2deg" : "-2.2deg" }}
-            className="relative isolate flex aspect-[2/1] w-full flex-none rotate-[var(--r)] flex-col justify-between overflow-hidden p-3.5 text-white shadow-[0_18px_36px_-18px_rgba(0,0,0,0.5)] transition-transform duration-500 ease-out group-hover:rotate-0 group-focus-within:rotate-0 motion-reduce:transition-none md:aspect-[3/4] md:w-[390px] md:p-7 md:shadow-none"
+            className="relative isolate flex aspect-[5/2] w-full flex-none rotate-[var(--r)] flex-col justify-between overflow-hidden p-3 text-white shadow-[0_18px_36px_-18px_rgba(0,0,0,0.5)] transition-transform duration-500 ease-out group-hover:rotate-0 group-focus-within:rotate-0 motion-reduce:transition-none md:aspect-[3/4] md:w-[390px] md:p-7 md:shadow-none"
           >
             {plan.img && (
               <picture>
@@ -65,7 +65,7 @@ function PlanCard({ plan, index, k, flat, onChoose, count }) {
             <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/70 via-black/5 to-black/35" />
 
             {/* mobile: plan tag sits on the poster as a chip (saves vertical space below) */}
-            <span className="relative self-start bg-white px-3 py-1.5 text-[12px] font-extrabold uppercase leading-none tracking-wide text-black md:hidden">
+            <span className="relative self-start bg-white px-2.5 py-1 text-[11px] font-extrabold uppercase leading-none tracking-wide text-black md:hidden">
               {plan.tag}
             </span>
           </div>
@@ -73,12 +73,12 @@ function PlanCard({ plan, index, k, flat, onChoose, count }) {
           {/* details */}
           <div className="min-w-0 flex-1">
             <p className="hidden text-[15px] font-semibold tracking-normal text-neutral-500 md:block">{plan.tag}</p>
-            <h3 className="text-[clamp(1.9rem,8vw,2.3rem)] font-black leading-[1] tracking-[-0.045em] text-balance md:mt-1 md:text-[clamp(2.6rem,4vw,4rem)] md:tracking-[-0.05em]">{plan.name}</h3>
-            <p className="mt-1.5 text-[16px] font-medium leading-snug text-neutral-700 md:mt-2 md:text-[1.05rem] md:text-neutral-800">For {plan.for.toLowerCase()}</p>
+            <h3 className="text-[clamp(1.5rem,6.5vw,1.8rem)] font-black leading-[1] tracking-[-0.045em] text-balance md:mt-1 md:text-[clamp(2.6rem,4vw,4rem)] md:tracking-[-0.05em]">{plan.name}</h3>
+            <p className="mt-1 text-[14px] font-medium leading-snug text-neutral-700 md:mt-2 md:text-[1.05rem] md:text-neutral-800">For {plan.for.toLowerCase()}</p>
 
             {/* plan length: segmented control on mobile, underline tabs on desktop */}
             <div
-              className="mt-4 grid grid-cols-3 border-2 border-black md:flex md:gap-5 md:border-0"
+              className="mt-3 grid grid-cols-3 border-2 border-black md:mt-4 md:flex md:gap-5 md:border-0"
               role="group"
               aria-label={`${plan.name} plan length`}
             >
@@ -87,7 +87,7 @@ function PlanCard({ plan, index, k, flat, onChoose, count }) {
                   key={m}
                   aria-pressed={months === m}
                   onClick={() => setMonths(m)}
-                  className={`min-h-[44px] border-black text-[15px] font-extrabold tracking-tight transition-colors first:border-l-0 [&:not(:first-child)]:border-l-2 md:min-h-0 md:border-b-2 md:border-l-0 md:[&:not(:first-child)]:border-l-0 md:pb-1 md:text-[16px] md:transition-opacity ${FOCUS} ${
+                  className={`min-h-[36px] border-black text-[13px] font-extrabold tracking-tight transition-colors first:border-l-0 [&:not(:first-child)]:border-l-2 md:min-h-0 md:border-b-2 md:border-l-0 md:[&:not(:first-child)]:border-l-0 md:pb-1 md:text-[16px] md:transition-opacity ${FOCUS} ${
                     months === m
                       ? "bg-black text-white md:bg-transparent md:text-black"
                       : "bg-transparent text-black/70 md:border-transparent md:text-black md:opacity-45 md:hover:opacity-70"
@@ -98,11 +98,11 @@ function PlanCard({ plan, index, k, flat, onChoose, count }) {
               ))}
             </div>
 
-            <ul className={"mt-3 text-[15px] font-medium leading-[1.4] md:mt-4 md:text-[1rem] md:leading-snug " + (open ? "px-scroll max-h-[220px] overflow-y-auto overscroll-contain pr-2 md:max-h-[260px]" : "")}>
+            <ul className={"mt-2 text-[13px] font-medium leading-[1.35] md:mt-4 md:text-[1rem] md:leading-snug " + (open ? "px-scroll max-h-[220px] overflow-y-auto overscroll-contain pr-2 md:max-h-[260px]" : "")}>
               {shown.map((f) => (
-                <li key={f} className="flex items-start gap-2.5 border-t border-black/15 py-2.5 md:block md:py-[11px]">
-                  <span className="mt-[2px] flex h-[18px] w-[18px] flex-none items-center justify-center rounded-full bg-black text-white md:hidden">
-                    <Icon name="Check" className="h-[11px] w-[11px]" />
+                <li key={f} className="flex items-start gap-2.5 border-t border-black/15 py-2 md:block md:py-[11px]">
+                  <span className="mt-[1px] flex h-[16px] w-[16px] flex-none items-center justify-center rounded-full bg-black text-white md:hidden">
+                    <Icon name="Check" className="h-[9px] w-[9px]" />
                   </span>
                   <span className="min-w-0">{f}</span>
                 </li>
@@ -111,7 +111,7 @@ function PlanCard({ plan, index, k, flat, onChoose, count }) {
 
             {plan.features.length > 4 && (
               <button
-                className={`mt-1 inline-flex min-h-[44px] items-center gap-1.5 text-[16px] font-extrabold underline underline-offset-[3px] md:min-h-0 ${FOCUS}`}
+                className={`mt-0.5 inline-flex min-h-[36px] items-center gap-1.5 text-[13px] font-extrabold underline underline-offset-[3px] md:mt-1 md:min-h-0 md:text-[16px] ${FOCUS}`}
                 aria-expanded={open}
                 onClick={() => setOpen(!open)}
               >
@@ -122,10 +122,10 @@ function PlanCard({ plan, index, k, flat, onChoose, count }) {
 
             <button
               onClick={() => onChoose(plan.name, months)}
-              className={`mt-3 flex h-[54px] w-full items-center justify-between bg-black px-5 text-[16px] font-extrabold uppercase tracking-tight text-white shadow-[0_12px_24px_-12px_rgba(0,0,0,0.6)] transition duration-150 hover:opacity-80 active:scale-[0.98] active:opacity-80 md:mt-[22px] md:h-[60px] md:w-fit md:min-w-[290px] md:gap-10 md:shadow-none md:active:scale-100 md:text-[17px] ${FOCUS}`}
+              className={`mt-2 flex h-11 w-full items-center justify-between bg-black px-4 text-[13px] font-extrabold uppercase tracking-tight text-white shadow-[0_12px_24px_-12px_rgba(0,0,0,0.6)] transition duration-150 hover:opacity-80 active:scale-[0.98] active:opacity-80 md:mt-[22px] md:h-[60px] md:w-fit md:min-w-[290px] md:gap-10 md:px-5 md:shadow-none md:active:scale-100 md:text-[17px] ${FOCUS}`}
             >
               Choose Program
-              <span className="block h-[22px] w-[22px]"><Icon name="Arrow" /></span>
+              <span className="block h-[18px] w-[18px] md:h-[22px] md:w-[22px]"><Icon name="Arrow" /></span>
             </button>
           </div>
         </article>
@@ -274,14 +274,14 @@ export default function Plans({
     setActive(best);
   };
 
-  const ctrl = `flex h-12 w-12 flex-none items-center justify-center bg-black text-white transition duration-150 active:scale-95 active:opacity-80 disabled:opacity-30 disabled:active:scale-100 ${FOCUS}`;
+  const ctrl = `flex h-10 w-10 flex-none items-center justify-center bg-black text-white transition duration-150 active:scale-95 active:opacity-80 disabled:opacity-30 disabled:active:scale-100 ${FOCUS}`;
 
   return (
     <section
       id="programs"
       ref={sec}
       aria-label="Plans"
-      className={`px-root relative bg-white font-sans text-black antialiased ${flat ? "py-14" : "h-svh overflow-hidden"}`}
+      className={`px-root relative bg-white font-sans text-black antialiased ${flat ? "py-8 md:py-14" : "h-svh overflow-hidden"}`}
     >
       <style>{css}</style>
       <div className={"flex flex-col " + (flat ? "" : "h-full")}>
@@ -292,20 +292,20 @@ export default function Plans({
             onScroll={onTrackScroll}
             className={"relative flex items-center " +
               (flat
-                ? "px-track snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-4 py-6 md:gap-12 md:px-[6vw]"
+                ? "px-track snap-x snap-mandatory gap-0 overflow-x-auto overscroll-x-contain px-0 py-3 md:gap-12 md:px-[6vw] md:py-6"
                 : "h-full w-max gap-0 will-change-transform md:gap-[clamp(28px,3vw,56px)] md:px-[clamp(20px,6vw,110px)]")}
           >
             {/* intro */}
-            <div data-slide className={"flex flex-none items-center " + (flat ? "min-h-[420px] w-full snap-center snap-always md:w-max" : "w-screen px-5 md:w-max md:px-0")}>
+            <div data-slide className={"flex flex-none items-center " + (flat ? "min-h-[320px] w-full snap-center snap-always px-4 md:min-h-[420px] md:w-max md:px-0" : "w-screen px-5 md:w-max md:px-0")}>
               <div className="relative w-max max-w-full py-2" style={flat ? undefined : { zoom: k, "--k": k }}>
-                <p className="mb-5 inline-block -rotate-3 bg-black px-4 py-2 text-[clamp(14px,3.8vw,16px)] font-extrabold uppercase leading-tight tracking-tight text-white shadow-[0_10px_20px_-10px_rgba(0,0,0,0.5)] md:text-[clamp(14px,1.2vw,20px)] md:shadow-none">{sticker}</p>
-                <h2 className={`${HEAD} m-0 text-[clamp(2.4rem,12vw,4.4rem)] md:whitespace-nowrap md:text-[clamp(2.5rem,7.5vw,6.8rem)] md:leading-[0.88] md:tracking-[-0.055em]`}>
+                <p className="mb-4 inline-block -rotate-3 bg-black px-3 py-1.5 text-[clamp(11px,3.2vw,13px)] font-extrabold uppercase leading-tight tracking-tight text-white shadow-[0_10px_20px_-10px_rgba(0,0,0,0.5)] md:mb-5 md:px-4 md:py-2 md:text-[clamp(14px,1.2vw,20px)] md:shadow-none">{sticker}</p>
+                <h2 className={`${HEAD} m-0 text-[clamp(1.8rem,8.5vw,3rem)] md:whitespace-nowrap md:text-[clamp(2.5rem,7.5vw,6.8rem)] md:leading-[0.88] md:tracking-[-0.055em]`}>
                   {headline.map((l) => <span key={l} className="block">{l}</span>)}
                 </h2>
-                <p className="mt-6 max-w-[calc((100vw-40px)/var(--k,1))] text-[clamp(16px,4.2vw,18px)] font-medium leading-[1.5] text-neutral-700 md:max-w-[580px] md:text-[clamp(18px,1.55vw,24px)] md:leading-snug md:text-black">{lede}</p>
-                <span className="mt-7 inline-flex items-center gap-3 border-2 border-black px-4 py-2.5 text-[16px] font-extrabold uppercase tracking-tight md:mt-6 md:border-0 md:p-0" aria-hidden="true">
+                <p className="mt-4 max-w-[calc((100vw-40px)/var(--k,1))] text-[clamp(13px,3.6vw,15px)] font-medium leading-[1.45] text-neutral-700 md:mt-6 md:max-w-[580px] md:text-[clamp(18px,1.55vw,24px)] md:leading-snug md:text-black">{lede}</p>
+                <span className="mt-5 inline-flex items-center gap-2 border-2 border-black px-3 py-2 text-[13px] font-extrabold uppercase tracking-tight md:mt-6 md:gap-3 md:border-0 md:p-0 md:text-[16px]" aria-hidden="true">
                   {isMobile || reduced ? "scroll" : "Keep scrolling"}
-                  <Icon name="Arrow" className="h-7 w-7 animate-[px-nudge_1.6s_ease-in-out_infinite] motion-reduce:animate-none" />
+                  <Icon name="Arrow" className="h-5 w-5 md:h-7 md:w-7 animate-[px-nudge_1.6s_ease-in-out_infinite] motion-reduce:animate-none" />
                 </span>
               </div>
             </div>
@@ -313,12 +313,12 @@ export default function Plans({
             {plans.map((p, i) => <PlanCard key={p.name} plan={p} index={i} k={k} flat={flat} onChoose={onChoose} count={plans.length} />)}
 
             {/* outro */}
-            <div data-slide className={"flex-none " + (flat ? "flex min-h-[320px] w-full snap-center snap-always flex-col justify-center md:w-[min(84vw,480px)]" : "w-screen px-5 md:w-[min(84vw,480px)] md:px-0 md:pr-[4vw]")}>
-              <h3 className={`${HEAD} m-0 text-[clamp(2.4rem,11vw,3.4rem)] md:text-[clamp(3.2rem,6vw,6.2rem)]`}>Not sure which one?</h3>
-              <p className="mb-6 mt-5 text-[16px] font-medium leading-[1.5] text-neutral-700 md:text-[20px] md:leading-snug md:text-black">
+            <div data-slide className={"flex-none " + (flat ? "flex min-h-[240px] w-full snap-center snap-always flex-col justify-center px-4 md:min-h-[320px] md:px-0 md:w-[min(84vw,480px)]" : "w-screen px-5 md:w-[min(84vw,480px)] md:px-0 md:pr-[4vw]")}>
+              <h3 className={`${HEAD} m-0 text-[clamp(1.8rem,8.5vw,2.6rem)] md:text-[clamp(3.2rem,6vw,6.2rem)]`}>Not sure which one?</h3>
+              <p className="mb-4 mt-3 text-[14px] font-medium leading-[1.45] text-neutral-700 md:mb-6 md:mt-5 md:text-[20px] md:leading-snug md:text-black">
                 Tell us about your goals and health history and we’ll point you to the right plan.
               </p>
-              <a href={help.href} className={`inline-flex h-14 items-center justify-between gap-2.5 self-stretch bg-black px-6 text-[17px] font-extrabold uppercase tracking-tight text-white transition duration-150 hover:opacity-80 active:scale-[0.98] active:opacity-80 md:justify-start md:self-start md:text-[18px] md:active:scale-100 ${FOCUS}`}>
+              <a href={help.href} className={`inline-flex h-11 items-center justify-between gap-2.5 self-stretch bg-black px-4 text-[14px] font-extrabold uppercase tracking-tight text-white transition duration-150 hover:opacity-80 active:scale-[0.98] active:opacity-80 md:h-14 md:justify-start md:self-start md:px-6 md:text-[18px] md:active:scale-100 ${FOCUS}`}>
                 {help.label}
                 <span className="block h-[22px] w-[22px]"><Icon name="Arrow" /></span>
               </a>
@@ -328,7 +328,7 @@ export default function Plans({
 
         {/* mobile controls */}
         {isMobile && (
-          <div className="flex items-center justify-between gap-3 border-t border-black/10 px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3" role="group" aria-label="Browse plans">
+          <div className="flex items-center justify-between gap-3 border-t border-black/10 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2" role="group" aria-label="Browse plans">
             <button onClick={() => goToSlide(Math.max(0, active - 1))} disabled={active === 0} aria-label="Previous" className={ctrl}>
               <Icon name="Back" className="h-5 w-5" />
             </button>

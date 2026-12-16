@@ -47,7 +47,7 @@ function PlanCard({ plan, index, k, flat, onChoose, count }) {
           {/* poster */}
           <div
             style={{ background: plan.bg, "--r": index % 2 ? "2.2deg" : "-2.2deg" }}
-            className="relative isolate flex aspect-[5/2] w-full flex-none rotate-[var(--r)] flex-col justify-between overflow-hidden p-3 text-white shadow-[0_18px_36px_-18px_rgba(0,0,0,0.5)] transition-transform duration-500 ease-out group-hover:rotate-0 group-focus-within:rotate-0 motion-reduce:transition-none md:aspect-[3/4] md:w-[390px] md:p-7 md:shadow-none"
+            className="relative isolate flex aspect-[3/2] w-full flex-none rotate-[var(--r)] flex-col justify-between overflow-hidden p-3 text-white shadow-[0_18px_36px_-18px_rgba(0,0,0,0.5)] transition-transform duration-500 ease-out group-hover:rotate-0 group-focus-within:rotate-0 motion-reduce:transition-none md:aspect-[3/4] md:w-[390px] md:p-7 md:shadow-none"
           >
             {plan.img && (
               <picture>

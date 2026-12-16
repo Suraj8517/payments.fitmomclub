@@ -1,13 +1,13 @@
-import prenatal from "../assets/prenatal.webp";
-import postnatal from "../assets/postnatal.webp";
-import pro from "../assets/pro.webp";
-import tone from "../assets/tone.webp";
-import elite from "../assets/elite.webp";
-import prenatalmob from "../assets/mobile/prenatal.webp";
-import postnatalmob from "../assets/mobile/postnatal.webp";
-import promob from "../assets/mobile/pro.webp";
-import tonemob from "../assets/mobile/tone.webp";
-import elitemob from "../assets/mobile/elite.webp";
+import prenatal from "../assets/prenatal.png";
+import postnatal from "../assets/postnatal.png";
+import pro from "../assets/pro.png";
+import tone from "../assets/tone.png";
+import elite from "../assets/elite.png";
+import prenatalmob from "../assets/mobile/prenatal.png";
+import postnatalmob from "../assets/mobile/postnatal.png";
+import promob from "../assets/mobile/pro.png";
+import tonemob from "../assets/mobile/tone.png";
+import elitemob from "../assets/mobile/elite.png";
 
 // Edit these two shared lines to your real copy.
 const CALLS = "Input call + induction call + 3 review calls with nutrition experts (1st month)";

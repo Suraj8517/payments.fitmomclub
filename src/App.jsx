@@ -6,6 +6,7 @@ import ThankYou from "./pages/Thankyou";
 import NotFound from "./pages/NotFound";
 import CursorDot from "./components/CursorDot";
 import Loader from "./components/Loader";
+import Enroll from "./components/Enroll";
 
 export default function App() {
   const [loading, setLoading] = useState(true);
@@ -23,6 +24,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/thank-you" element={<ThankYou />} />
           <Route path="*" element={<NotFound />} />
+          <Route path="/enroll" element={<Enroll />} />
         </Routes>
       )}
     </>

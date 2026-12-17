@@ -6,7 +6,7 @@ import top from "../assets/hero/top.webp";
 import img1 from "../assets/hero/img1.webp";
 import img2 from "../assets/hero/img2.webp";
 import img3 from "../assets/hero/img3.webp";
-
+import img4 from "../assets/vmax.svg";
 gsap.registerPlugin(ScrollTrigger);
 // Stops the iOS Safari toolbar collapse/expand from triggering constant refreshes
 ScrollTrigger.config({ ignoreMobileResize: true });

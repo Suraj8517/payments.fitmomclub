@@ -2,6 +2,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { defaultPlans } from "./Plans";
+import { useNavigate } from "react-router-dom";
+import useReturnToPlan from "./useReturnToPlan";
 gsap.registerPlugin(ScrollTrigger);
 
 // Ignore the show/hide of the mobile URL bar so it never triggers a refresh mid-scroll
@@ -141,7 +143,6 @@ const matches = (q) => typeof window !== "undefined" && window.matchMedia(q).mat
 
 export default function Plans({
   plans = defaultPlans,
-  onChoose = () => {},
   headline = ["Pick the plan", "that fits where", "you are today"],
   sticker = "Weight management + body toning",
   lede = "Plans for pregnancy, life after birth and everyday goals, plus a body toning program. Every plan runs for 6, 9 or 12 months.",
@@ -273,7 +274,12 @@ export default function Plans({
     });
     setActive(best);
   };
-
+const remember = useReturnToPlan({ sec, track, st, flat });
+const navigate = useNavigate();
+const onChoose = (plan, months) => {
+  remember(plan);
+  navigate(`/enroll?${new URLSearchParams({ plan, months })}`);
+};
   const ctrl = `flex h-10 w-10 flex-none items-center justify-center bg-black text-white transition duration-150 active:scale-95 active:opacity-80 disabled:opacity-30 disabled:active:scale-100 ${FOCUS}`;
 
   return (
@@ -305,8 +311,10 @@ export default function Plans({
                 <p className="mt-4 max-w-[calc((100vw-40px)/var(--k,1))] text-[clamp(13px,3.6vw,15px)] font-medium leading-[1.45] text-neutral-700 md:mt-6 md:max-w-[580px] md:text-[clamp(18px,1.55vw,24px)] md:leading-snug md:text-black">{lede}</p>
                 <span className="mt-5 inline-flex items-center gap-2 border-2 border-black px-3 py-2 text-[13px] font-extrabold uppercase tracking-tight md:mt-6 md:gap-3 md:border-0 md:p-0 md:text-[16px]" aria-hidden="true">
                   {isMobile || reduced ? "scroll" : "Keep scrolling"}
-                  <Icon name="Arrow" className="h-5 w-5 md:h-7 md:w-7 animate-[px-nudge_1.6s_ease-in-out_infinite] motion-reduce:animate-none" />
-                </span>
+<Icon
+  name={isMobile || reduced ? "Arrow" : "DownArrow"}
+  className="h-5 w-5 md:h-7 md:w-7 animate-[px-nudge_1.6s_ease-in-out_infinite] motion-reduce:animate-none"
+/>                </span>
               </div>
             </div>
 

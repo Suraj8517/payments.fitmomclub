@@ -33,6 +33,26 @@ const smooth = () =>
 const scrollToId = (id) =>
   document.getElementById(id)?.scrollIntoView({ behavior: smooth(), block: "start" });
 
+/** Two slanted bars that cross into an X when the menu is open. */
+function MenuIcon({ open }) {
+  const bar = "transition-transform duration-300 motion-reduce:transition-none";
+  const origin = { transformBox: "fill-box", transformOrigin: "center" };
+  return (
+    <svg viewBox="0 0 52 17" className="w-10 overflow-visible fill-current" aria-hidden="true">
+      <polygon
+        points="11,0 52,0 48,6 7,6"
+        className={bar}
+        style={{ ...origin, transform: open ? "translate(-3.5px, 5.5px) rotate(35deg)" : "none" }}
+      />
+      <polygon
+        points="4,11 45,11 41,17 0,17"
+        className={bar}
+        style={{ ...origin, transform: open ? "translate(3.5px, -5.5px) rotate(-35deg)" : "none" }}
+      />
+    </svg>
+  );
+}
+
 /** Fixed navbar + clock. The small logo fades in once the hero is scrolled past. */
 export default function Header() {
   const bar = useRef(null);
@@ -41,6 +61,26 @@ export default function Header() {
   const time = useClock();
   const { pathname, hash } = useLocation();
   const navigate = useNavigate();
+  const [open, setOpen] = useState(false);
+
+  // close the menu on any route change (including browser back)
+  useEffect(() => setOpen(false), [pathname, hash]);
+
+  // while the menu is open: lock page scroll, close on Escape or on resize to desktop
+  useEffect(() => {
+    if (!open) return;
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    const onResize = (e) => e.matches && setOpen(false);
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    desktop.addEventListener("change", onResize);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+      desktop.removeEventListener("change", onResize);
+    };
+  }, [open]);
 
   useEffect(() => {
     const st = ScrollTrigger.create({
@@ -79,46 +119,85 @@ export default function Header() {
     return () => clearTimeout(t);
   }, [pathname, hash]);
 
+  const closeMenu = () => {
+    setOpen(false);
+    document.body.style.overflow = ""; // unlock before we scroll
+  };
+
   const goTo = (e, id) => {
     e.preventDefault();
+    closeMenu();
     if (pathname === "/") scrollToId(id);
     else navigate(`/#${id}`); // e.g. from /thank-you or the 404 page
   };
 
   const goTop = (e) => {
     e.preventDefault();
+    closeMenu();
     if (pathname === "/") window.scrollTo({ top: 0, behavior: smooth() });
     else navigate("/");
   };
 
+  const links = (className) =>
+    NAV.map((n) => {
+      const id = n.toLowerCase();
+      return (
+        <a key={n} href={`/#${id}`} onClick={(e) => goTo(e, id)} className={className}>
+          {n}
+        </a>
+      );
+    });
+
   return (
-    <header
-      ref={bar}
-      onFocus={() => {
-        // keyboard users tabbing into the nav should always see it
-        hidden.current = false;
-        gsap.to(bar.current, { yPercent: 0, duration: 0.2, overwrite: "auto" });
-      }}
-      className="pointer-events-none fixed inset-x-0 top-0 z-50 flex items-start justify-between px-5 pt-5 font-sans md:px-[50px] md:pt-[40px]"
-    >
-      <a
-        ref={logo}
-        href="/"
-        onClick={goTop}
-        className="pointer-events-auto invisible text-sm font-extrabold tracking-tight md:text-base"
+    <>
+      {/* Mobile menu panel. It sits outside <header> because the header is
+          transformed by GSAP, which would break position: fixed. */}
+      <nav
+        id="mobile-menu"
+        className={`fixed inset-0 z-40 flex flex-col justify-center gap-8 bg-black px-5 font-sans text-3xl font-extrabold uppercase tracking-tight text-white transition-all duration-300 motion-reduce:transition-none md:hidden ${
+          open ? "visible opacity-100" : "invisible opacity-0"
+        }`}
       >
-        Fitmom Club
-      </a>
-      <nav className="pointer-events-auto ml-auto flex gap-6 text-[11px] font-extrabold uppercase tracking-tight md:ml-0 md:w-[40%] md:max-w-[640px] md:justify-end md:text-base">
-        {NAV.map((n) => {
-          const id = n.toLowerCase();
-          return (
-            <a key={n} href={`/#${id}`} onClick={(e) => goTo(e, id)} className="hover:opacity-60">
-              {n}
-            </a>
-          );
-        })}
+        {links("hover:opacity-60")}
       </nav>
-    </header>
+
+      <header
+        ref={bar}
+        onFocus={() => {
+          // keyboard users tabbing into the nav should always see it
+          hidden.current = false;
+          gsap.to(bar.current, { yPercent: 0, duration: 0.2, overwrite: "auto" });
+        }}
+        className="pointer-events-none fixed inset-x-0 top-0 z-50 flex items-start justify-between px-5 pt-5 font-sans md:px-[50px] md:pt-[40px]"
+      >
+        <a
+          ref={logo}
+          href="/"
+          onClick={goTop}
+          className={`pointer-events-auto invisible text-sm font-extrabold tracking-tight md:text-base ${
+            open ? "text-white md:text-inherit" : ""
+          }`}
+        >
+          Fitmom Club
+        </a>
+
+        <button
+          type="button"
+          onClick={() => setOpen((o) => !o)}
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          className={`pointer-events-auto -mr-2 -mt-2 ml-auto p-2 md:hidden ${
+            open ? "text-white" : "text-black"
+          }`}
+        >
+          <MenuIcon open={open} />
+        </button>
+
+        <nav className="pointer-events-auto hidden gap-6 font-extrabold uppercase tracking-tight md:flex md:w-[40%] md:max-w-[640px] md:justify-end md:text-base">
+          {links("hover:opacity-60")}
+        </nav>
+      </header>
+    </>
   );
 }

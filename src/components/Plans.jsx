@@ -33,6 +33,11 @@ export const defaultPlans = [
       "Meal plate review and progress follow-up on WhatsApp",
       "Access to recipe vault",
     ],
+    payLinks: {
+  "6": "https://your-payment-link-6",
+  "9": "https://your-payment-link-9",
+  "12": "https://your-payment-link-12",
+}
   },
   {
     icon: "Activity",
@@ -54,6 +59,11 @@ export const defaultPlans = [
       "Monthly revisions to diet plan", // near-duplicate of the diet line above; consider removing
       "Access to recipe vault",
     ],
+    payLinks: {
+  "6": "https://your-payment-link-6",
+  "9": "https://your-payment-link-9",
+  "12": "https://your-payment-link-12",
+},
   },
   {
     icon: "User",
@@ -73,6 +83,11 @@ export const defaultPlans = [
       "Daily meal plate review and progress follow-up on WhatsApp",
       "Access to recipe vault",
     ],
+    payLinks: {
+  "6": "https://your-payment-link-6",
+  "9": "https://your-payment-link-9",
+  "12": "https://your-payment-link-12",
+},
   },
   {
     icon: "Stethoscope",
@@ -93,6 +108,11 @@ export const defaultPlans = [
       "Daily meal plate review and progress follow-up on WhatsApp",
       "Access to recipe vault",
     ],
+    payLinks: {
+  "6": "https://your-payment-link-6",
+  "9": "https://your-payment-link-9",
+  "12": "https://your-payment-link-12",
+},
   },
   {
     icon: "Dumbbell",
@@ -111,5 +131,10 @@ export const defaultPlans = [
       "Expert-guided fitness training",
       "Progress monitoring",
     ],
+    payLinks: {
+  "6": "https://your-payment-link-6",
+  "9": "https://your-payment-link-9",
+  "12": "https://your-payment-link-12",
+},
   },
 ];
